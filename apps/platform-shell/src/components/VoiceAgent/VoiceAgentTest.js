@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { X } from "lucide-react";
 
@@ -459,52 +460,56 @@ const VoiceAgentTest = () => {
           {typeof error === "string" ? error : JSON.stringify(error)}
         </div>
       ) : null}
-      {showLiveKitAgent ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="voice-test-modal-title"
-        >
-          <div
-            className="absolute inset-0 bg-[#131416]/75 backdrop-blur-sm"
-            aria-hidden="true"
-          />
-          <div
-            className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-[#131416] shadow-xl"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-              <p
-                id="voice-test-modal-title"
-                className="text-sm font-semibold text-white"
+      {/* Portal to <body>: inside this page's space-y stack the overlay picked up a top margin. */}
+      {showLiveKitAgent
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="voice-test-modal-title"
+            >
+              <div
+                className="absolute inset-0 bg-[#131416]/75 backdrop-blur-sm"
+                aria-hidden="true"
+              />
+              <div
+                className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-[#131416] shadow-xl"
+                onMouseDown={(event) => event.stopPropagation()}
               >
-                Voice test
-              </p>
-              <button
-                type="button"
-                onClick={handleCloseVoiceTestModal}
-                className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white"
-                aria-label="Close voice test"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <LiveKitVoiceAgent
-              tenantId={resolveTestTenant()}
-              serviceType={serviceType}
-              agentId={selectedAgent || configAgent?.id || configAgentId}
-              onCallEnd={handleLiveKitCallEnd}
-              onSessionStatusChange={handleLiveKitSessionStatus}
-              onRegisterHangUp={(hangUp) => {
-                hangUpRef.current = hangUp;
-              }}
-              autoStart
-              embedded
-            />
-          </div>
-        </div>
-      ) : null}
+                <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+                  <p
+                    id="voice-test-modal-title"
+                    className="text-sm font-semibold text-white"
+                  >
+                    Voice test
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCloseVoiceTestModal}
+                    className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white"
+                    aria-label="Close voice test"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+                <LiveKitVoiceAgent
+                  tenantId={resolveTestTenant()}
+                  serviceType={serviceType}
+                  agentId={selectedAgent || configAgent?.id || configAgentId}
+                  onCallEnd={handleLiveKitCallEnd}
+                  onSessionStatusChange={handleLiveKitSessionStatus}
+                  onRegisterHangUp={(hangUp) => {
+                    hangUpRef.current = hangUp;
+                  }}
+                  autoStart
+                  embedded
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 };

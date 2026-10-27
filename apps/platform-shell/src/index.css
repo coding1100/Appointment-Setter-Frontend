@@ -158,26 +158,6 @@ a {
     background-color: #c8f03a !important;
   }
 
-  .voice-test-controls {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-  }
-
-  .voice-test-controls .lk-agent-control-bar,
-  .voice-test-controls .lk-button-group,
-  .voice-test-controls .lk-bar-visualizer,
-  .voice-test-controls .lk-audio-bar-visualizer,
-  .voice-test-controls [class*="control-bar"],
-  .voice-test-controls [class*="button-group"] {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    gap: 0.625rem !important;
-  }
-
   .voice-test-controls .lk-audio-bar-visualizer,
   .voice-test-controls [class*="bar-visualizer"] {
     min-height: 1.75rem !important;
