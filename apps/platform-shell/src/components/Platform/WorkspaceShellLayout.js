@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import clsx from "clsx";
-import { Menu, X } from "lucide-react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { Check, ChevronsUpDown, Menu, X } from "lucide-react";
 
 import { usePlatform } from "../../contexts/PlatformContext";
 import { useActiveTenant } from "../../shared/tenant/ActiveTenantContext";
@@ -9,8 +10,42 @@ import { WORKSPACE_NAV, findActiveNavKey } from "../../platform/appCatalog";
 import { useNavBadges } from "../../domains/front-office/api/useNavBadges";
 import WorkspaceUserMenu from "./WorkspaceUserMenu";
 
-const sidebarSelectClass =
-  "mt-2 w-full rounded-md border border-white/15 bg-ink-800 px-2 py-1.5 text-xs text-white/80 focus:border-lime focus:outline-none";
+/**
+ * Clinic name under the brand. Platform admins and multi-org users get a
+ * switcher; it renders in the sidebar's dark style instead of a native select.
+ */
+const SidebarSwitcher = ({ label, currentName, value, options, onSelect, disabled = false }) => (
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger asChild disabled={disabled}>
+      <button
+        type="button"
+        aria-label={label}
+        className="mt-2 flex w-full items-center justify-between gap-2 rounded-lg border border-white/15 bg-ink-800 px-3 py-2 text-left text-sm text-white/85 transition hover:border-white/30 focus-visible:border-lime focus-visible:outline-none disabled:opacity-60"
+      >
+        <span className="truncate">{currentName}</span>
+        <ChevronsUpDown className="h-4 w-4 shrink-0 text-white/50" />
+      </button>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Portal>
+      <DropdownMenu.Content
+        align="start"
+        sideOffset={6}
+        className="z-50 max-h-[60vh] w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-lg border border-white/10 bg-ink-800 p-1 shadow-xl"
+      >
+        {options.map((option) => (
+          <DropdownMenu.Item
+            key={option.id}
+            onSelect={() => option.id !== value && onSelect(option.id)}
+            className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm text-white/85 outline-none data-[highlighted]:bg-white/10 data-[highlighted]:text-white"
+          >
+            <span className="truncate">{option.name}</span>
+            {option.id === value ? <Check className="h-4 w-4 shrink-0 text-lime" /> : null}
+          </DropdownMenu.Item>
+        ))}
+      </DropdownMenu.Content>
+    </DropdownMenu.Portal>
+  </DropdownMenu.Root>
+);
 
 const TenantLabel = () => {
   const { tenantName, tenants, selectTenant, tenantId } = useActiveTenant();
@@ -18,36 +53,26 @@ const TenantLabel = () => {
 
   if (selectTenant) {
     return (
-      <select
-        aria-label="Tenant"
-        className={sidebarSelectClass}
-        value={tenantId || ""}
-        onChange={(event) => selectTenant(event.target.value)}
-      >
-        {tenants.map((tenant) => (
-          <option key={tenant.id} value={tenant.id}>
-            {tenant.name}
-          </option>
-        ))}
-      </select>
+      <SidebarSwitcher
+        label="Tenant"
+        currentName={tenantName}
+        value={tenantId}
+        options={tenants}
+        onSelect={selectTenant}
+      />
     );
   }
 
   if (canSwitchOrg) {
     return (
-      <select
-        aria-label="Organization"
-        className={sidebarSelectClass}
-        value={activeOrg?.id || ""}
+      <SidebarSwitcher
+        label="Organization"
+        currentName={activeOrg?.name}
+        value={activeOrg?.id}
+        options={switchableOrgs}
+        onSelect={switchActiveOrg}
         disabled={switchOrgLoading}
-        onChange={(event) => switchActiveOrg(event.target.value)}
-      >
-        {switchableOrgs.map((org) => (
-          <option key={org.id} value={org.id}>
-            {org.name}
-          </option>
-        ))}
-      </select>
+      />
     );
   }
 
