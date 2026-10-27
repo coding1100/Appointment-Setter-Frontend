@@ -97,6 +97,7 @@ const AgentForm = ({ agent, voices }) => {
 };
 
 const AiAgentPage = () => {
+  const { tenantId } = useWorkspaceScope();
   const terms = useTerms();
   const { data: agents = [], isLoading } = useAgents();
   const { data: voices = [], error: voicesError } = useVoices();
@@ -113,7 +114,13 @@ const AiAgentPage = () => {
       actions={
         <>
           <ButtonLink to={WORKSPACE_ROUTES.voiceAgents}>All agents</ButtonLink>
-          {agent ? <ButtonLink to={WORKSPACE_ROUTES.voiceTesting}>Test the agent</ButtonLink> : null}
+          {agent ? (
+            <ButtonLink
+              to={`${WORKSPACE_ROUTES.voiceTesting}?mode=edit&tenantId=${encodeURIComponent(tenantId)}&agentId=${encodeURIComponent(agent.id)}`}
+            >
+              Test the agent
+            </ButtonLink>
+          ) : null}
           {agent ? (
             <Button variant="primary" type="submit" form="agent-form">
               Save changes
