@@ -8,7 +8,7 @@ import { tenantAPI } from '../../services/api';
 import AgentList from '../Agents/AgentList';
 import Loader from '../Loader';
 import { getAppName } from '../../utils/appName';
-import { NAVY } from './WorkspaceShellLayout';
+import { INK } from '../../shared/ui/palette';
 
 const VoiceAgentsPage = () => {
   const { user } = useAuth();
@@ -49,7 +49,7 @@ const VoiceAgentsPage = () => {
   if (tenantQuery.isError) {
     return (
       <div className="rounded-xl border border-rose-200 bg-rose-50 px-5 py-4">
-        <h1 className="text-2xl font-semibold" style={{ color: NAVY }}>
+        <h1 className="text-2xl font-semibold" style={{ color: INK }}>
           Voice Agents
         </h1>
         <p className="mt-2 text-sm text-rose-700">
@@ -63,7 +63,7 @@ const VoiceAgentsPage = () => {
     return (
       <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
         <Building2 className="mx-auto h-14 w-14 text-slate-400" />
-        <h1 className="mt-5 text-2xl font-semibold" style={{ color: NAVY }}>
+        <h1 className="mt-5 text-2xl font-semibold" style={{ color: INK }}>
           No tenants available
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-500">
@@ -73,7 +73,7 @@ const VoiceAgentsPage = () => {
         <Link
           to="/app/appointment-setter/tenants/create"
           className="mt-6 inline-flex rounded-lg px-5 py-3 text-sm font-semibold text-white no-underline transition hover:opacity-90"
-          style={{ backgroundColor: NAVY }}
+          style={{ backgroundColor: INK }}
         >
           Create tenant
         </Link>

@@ -305,10 +305,15 @@ export const appointmentAPI = {
   createAppointment: (appointmentData) => api.post('/api/v1/appointments', appointmentData),
   getAppointment: (appointmentId) => api.get(`/api/v1/appointments/${appointmentId}`),
   listAppointments: (tenantId, params = {}) => api.get(`/api/v1/appointments/tenant/${tenantId}`, { params }),
-  updateAppointmentStatus: (appointmentId, status, notes) => api.put(`/api/v1/appointments/${appointmentId}/status`, { status, notes }),
-  cancelAppointment: (appointmentId, reason) => api.put(`/api/v1/appointments/${appointmentId}/cancel`, { reason }),
-  rescheduleAppointment: (appointmentId, newDatetime, reason) => api.put(`/api/v1/appointments/${appointmentId}/reschedule`, { new_datetime: newDatetime, reason }),
-  completeAppointment: (appointmentId, completionNotes) => api.put(`/api/v1/appointments/${appointmentId}/complete`, { completion_notes: completionNotes }),
+  // These endpoints read their arguments as query parameters, not a JSON body.
+  updateAppointmentStatus: (appointmentId, status, notes) =>
+    api.put(`/api/v1/appointments/${appointmentId}/status`, null, { params: { status, notes } }),
+  cancelAppointment: (appointmentId, reason) =>
+    api.put(`/api/v1/appointments/${appointmentId}/cancel`, null, { params: { reason } }),
+  rescheduleAppointment: (appointmentId, newDatetime, reason) =>
+    api.put(`/api/v1/appointments/${appointmentId}/reschedule`, null, { params: { new_datetime: newDatetime, reason } }),
+  completeAppointment: (appointmentId, completionNotes) =>
+    api.put(`/api/v1/appointments/${appointmentId}/complete`, null, { params: { completion_notes: completionNotes } }),
   getUpcomingAppointments: (tenantId, daysAhead = 7) => api.get(`/api/v1/appointments/tenant/${tenantId}/upcoming?days_ahead=${daysAhead}`),
   getAppointmentsByDateRange: (tenantId, startDate, endDate) => api.get(`/api/v1/appointments/tenant/${tenantId}/date-range?start_date=${startDate}&end_date=${endDate}`),
   getAvailableSlots: (tenantId, targetDate, durationMinutes = 60) => api.get(`/api/v1/appointments/tenant/${tenantId}/available-slots?target_date=${targetDate}&duration_minutes=${durationMinutes}`),

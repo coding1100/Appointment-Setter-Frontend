@@ -15,7 +15,7 @@ import {
 
 import { tenantAPI, agentAPI } from "../../services/api";
 import Loader from "../Loader";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
 
 const formatTimestamp = (value) =>
   new Date(value).toLocaleString(undefined, {
@@ -28,7 +28,7 @@ const formatTimestamp = (value) =>
 
 const getAgentStatusBadge = (status) => {
   if (status === "active") {
-    return "bg-[#68fadd]/25 text-[#006b5c]";
+    return "bg-[#c8f03a]/25 text-[#3d5a06]";
   }
   return "bg-slate-100 text-slate-600";
 };
@@ -39,11 +39,11 @@ const Section = ({ title, icon: Icon, children, action }) => (
       <div className="flex items-center gap-3">
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-          style={{ backgroundColor: NAVY }}
+          style={{ backgroundColor: INK }}
         >
-          <Icon className="h-4 w-4" style={{ color: TEAL }} strokeWidth={1.75} />
+          <Icon className="h-4 w-4" style={{ color: LIME }} strokeWidth={1.75} />
         </div>
-        <h2 className="text-base font-semibold tracking-tight" style={{ color: NAVY }}>
+        <h2 className="text-base font-semibold tracking-tight" style={{ color: INK }}>
           {title}
         </h2>
       </div>
@@ -65,7 +65,7 @@ const DetailField = ({ label, value }) => (
 const QuickActionLink = ({ to, children }) => (
   <Link
     to={to}
-    className="block rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 no-underline transition hover:border-[#68fadd]/40 hover:bg-slate-50"
+    className="block rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 no-underline transition hover:border-[#c8f03a]/40 hover:bg-slate-50"
   >
     {children}
   </Link>
@@ -187,7 +187,7 @@ const TenantDetail = () => {
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               Customer profile
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight" style={{ color: INK }}>
               {tenant.name}
             </h1>
             <p className="mt-0.5 max-w-2xl text-sm text-slate-500">
@@ -207,7 +207,7 @@ const TenantDetail = () => {
           <Link
             to={`/app/appointment-setter/tenants/${tenant.id}/edit`}
             className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white no-underline transition hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Edit className="h-4 w-4" />
             Edit tenant
@@ -257,7 +257,7 @@ const TenantDetail = () => {
               <Link
                 to="/app/appointment-setter/voice-agents"
                 className="font-mono text-[10px] font-semibold uppercase tracking-wider no-underline transition hover:underline"
-                style={{ color: TEAL_DEEP }}
+                style={{ color: LIME_DEEP }}
               >
                 Manage agents
               </Link>
@@ -273,15 +273,15 @@ const TenantDetail = () => {
                     <div className="flex min-w-0 items-center gap-3">
                       <div
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: INK }}
                       >
-                        <Mic2 className="h-4 w-4" style={{ color: TEAL }} />
+                        <Mic2 className="h-4 w-4" style={{ color: LIME }} />
                       </div>
                       <div className="min-w-0">
                         <Link
                           to={`/app/appointment-setter/voice-testing?mode=edit&tenantId=${encodeURIComponent(tenant.id)}&agentId=${encodeURIComponent(agent.id)}`}
                           className="truncate text-sm font-semibold no-underline transition hover:underline"
-                          style={{ color: NAVY }}
+                          style={{ color: INK }}
                         >
                           {agent.name}
                         </Link>
@@ -313,7 +313,7 @@ const TenantDetail = () => {
           <Section title="Twilio integration" icon={Phone}>
             {twilioIntegration ? (
               <div className="space-y-3">
-                <span className="inline-flex rounded-full bg-[#68fadd]/25 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-[#006b5c]">
+                <span className="inline-flex rounded-full bg-[#c8f03a]/25 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-[#3d5a06]">
                   Connected
                 </span>
                 {twilioIntegration.account_sid ? (
@@ -324,7 +324,7 @@ const TenantDetail = () => {
                 <Link
                   to="/app/appointment-setter/twilio"
                   className="inline-block font-mono text-[10px] font-semibold uppercase tracking-wider no-underline transition hover:underline"
-                  style={{ color: TEAL_DEEP }}
+                  style={{ color: LIME_DEEP }}
                 >
                   Manage integration
                 </Link>
@@ -337,7 +337,7 @@ const TenantDetail = () => {
                 <Link
                   to="/app/appointment-setter/twilio"
                   className="inline-block font-mono text-[10px] font-semibold uppercase tracking-wider no-underline transition hover:underline"
-                  style={{ color: TEAL_DEEP }}
+                  style={{ color: LIME_DEEP }}
                 >
                   Set up integration
                 </Link>

@@ -27,11 +27,11 @@ import { formatApiError } from "../../shared/utils/errors";
 import { getAccessToken } from "../../shared/auth/session";
 import { useLiveChatAudioAlerts } from "../../domains/chatbot-agents/hooks/useLiveChatAudioAlerts";
 import Loader from "../Loader";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
 import StyledSelect from "../../shared/ui/StyledSelect";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20";
 
 const btnSecondary =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -48,7 +48,7 @@ const sectionCardClass =
 const controlBadgeClass = (mode) =>
   mode === "human"
     ? "bg-amber-50 text-amber-700"
-    : "bg-[#68fadd]/20 text-[#006b5c]";
+    : "bg-[#c8f03a]/20 text-[#3d5a06]";
 
 const StatCard = ({ label, value, description, icon: Icon }) => (
   <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -57,7 +57,7 @@ const StatCard = ({ label, value, description, icon: Icon }) => (
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1e293b]">
           {label}
         </p>
-        <p className="mt-2 text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+        <p className="mt-2 text-2xl font-semibold tracking-tight" style={{ color: INK }}>
           {value}
         </p>
         <p className="mt-1 text-sm text-slate-500">{description}</p>
@@ -65,9 +65,9 @@ const StatCard = ({ label, value, description, icon: Icon }) => (
       {Icon ? (
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-          style={{ backgroundColor: NAVY }}
+          style={{ backgroundColor: INK }}
         >
-          <Icon className="h-5 w-5" style={{ color: TEAL }} strokeWidth={1.75} />
+          <Icon className="h-5 w-5" style={{ color: LIME }} strokeWidth={1.75} />
         </div>
       ) : null}
     </div>
@@ -594,7 +594,7 @@ const ChatbotLivePage = () => {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             Live Chats
           </h1>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-500">
@@ -617,17 +617,17 @@ const ChatbotLivePage = () => {
           <div className="flex items-center gap-3">
             <div
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-              style={{ backgroundColor: NAVY }}
+              style={{ backgroundColor: INK }}
             >
-              <Bell className="h-4 w-4" style={{ color: TEAL }} strokeWidth={1.75} />
+              <Bell className="h-4 w-4" style={{ color: LIME }} strokeWidth={1.75} />
             </div>
             <div>
-              <p className="text-sm font-semibold" style={{ color: NAVY }}>
+              <p className="text-sm font-semibold" style={{ color: INK }}>
                 Alerts
               </p>
               <span
                 className={`mt-0.5 inline-flex rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide ${
-                  alertSettings.muted ? "bg-slate-100 text-slate-600" : "bg-[#68fadd]/25 text-[#006b5c]"
+                  alertSettings.muted ? "bg-slate-100 text-slate-600" : "bg-[#c8f03a]/25 text-[#3d5a06]"
                 }`}
               >
                 {alertSettings.muted ? "Muted" : "Active"}
@@ -685,7 +685,7 @@ const ChatbotLivePage = () => {
                 max={100}
                 value={alertSettings.volume}
                 onChange={(event) => setVolume(event.target.value)}
-                className="h-1.5 w-28 cursor-pointer appearance-none rounded-full bg-slate-200 accent-[#006b5c]"
+                className="h-1.5 w-28 cursor-pointer appearance-none rounded-full bg-slate-200 accent-[#3d5a06]"
               />
               <span className="w-8 text-right font-mono text-[10px] font-semibold text-slate-500">
                 {alertSettings.volume}
@@ -779,7 +779,7 @@ const ChatbotLivePage = () => {
             {!liveChatsQuery.data?.length ? (
               <div className="flex min-h-[320px] flex-col items-center justify-center px-6 text-center">
                 <CircleEllipsis className="h-12 w-12 text-slate-300" strokeWidth={1.25} />
-                <h3 className="mt-4 text-lg font-semibold" style={{ color: NAVY }}>
+                <h3 className="mt-4 text-lg font-semibold" style={{ color: INK }}>
                   No live chats right now
                 </h3>
                 <p className="mt-2 max-w-xs text-sm text-slate-500">
@@ -801,13 +801,13 @@ const ChatbotLivePage = () => {
                       }
                       className={`w-full px-5 py-4 text-left transition ${
                         active
-                          ? "bg-[#68fadd]/10 ring-1 ring-inset ring-[#68fadd]/30"
+                          ? "bg-[#c8f03a]/10 ring-1 ring-inset ring-[#c8f03a]/30"
                           : "hover:bg-slate-50"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold" style={{ color: NAVY }}>
+                          <p className="truncate text-sm font-semibold" style={{ color: INK }}>
                             {session.visitor_label}
                           </p>
                           <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-wide text-slate-400">
@@ -846,7 +846,7 @@ const ChatbotLivePage = () => {
           {!selectedChat ? (
             <div className="flex min-h-[520px] flex-col items-center justify-center px-8 text-center">
               <MessageSquare className="h-12 w-12 text-slate-300" strokeWidth={1.25} />
-              <h3 className="mt-4 text-lg font-semibold" style={{ color: NAVY }}>
+              <h3 className="mt-4 text-lg font-semibold" style={{ color: INK }}>
                 Select a live chat
               </h3>
               <p className="mt-2 max-w-md text-sm text-slate-500">
@@ -862,7 +862,7 @@ const ChatbotLivePage = () => {
                 <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-xl font-semibold tracking-tight" style={{ color: NAVY }}>
+                      <h3 className="text-xl font-semibold tracking-tight" style={{ color: INK }}>
                         {selectedChat.visitor_label}
                       </h3>
                       <span
@@ -958,7 +958,7 @@ const ChatbotLivePage = () => {
                             }`}
                             style={
                               isVisitor && !isSystem
-                                ? { backgroundColor: NAVY }
+                                ? { backgroundColor: INK }
                                 : undefined
                             }
                           >
@@ -1009,7 +1009,7 @@ const ChatbotLivePage = () => {
                             !composer.trim()
                           }
                           className={btnPrimary}
-                          style={{ backgroundColor: TEAL_DEEP }}
+                          style={{ backgroundColor: LIME_DEEP }}
                         >
                           <Send className="h-4 w-4" strokeWidth={2} />
                           {sendMutation.isPending ? "Sending..." : "Send"}
@@ -1024,7 +1024,7 @@ const ChatbotLivePage = () => {
                     <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                       Session status
                     </p>
-                    <p className="mt-2 text-lg font-semibold capitalize" style={{ color: NAVY }}>
+                    <p className="mt-2 text-lg font-semibold capitalize" style={{ color: INK }}>
                       {liveSession?.status || "open"}
                     </p>
                     <p className="mt-2 text-sm text-slate-500">

@@ -4,7 +4,7 @@ import { smsAPI } from '@mindrind/api-client';
 import { PageHeader, SectionPanel, InlineAlert } from '@mindrind/shared-ui';
 
 import StyledSelect from '../../../shared/ui/StyledSelect';
-import { useSmsTenant } from '../useSmsTenant';
+import { useActiveTenant } from '../../../shared/tenant/ActiveTenantContext';
 import { SMS_INPUT, SMS_BTN_PRIMARY } from '../theme';
 
 /**
@@ -26,7 +26,7 @@ const errorMessage = (err) => {
 };
 
 const SmsTestPage = () => {
-  const { tenantId } = useSmsTenant();
+  const { tenantId } = useActiveTenant();
   const [to, setTo] = useState('');
   const [fromNumber, setFromNumber] = useState('');
   const [body, setBody] = useState('This is a test message from SMS Outreach.');

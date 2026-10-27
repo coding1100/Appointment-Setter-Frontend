@@ -16,70 +16,49 @@ import {
   PlatformAccessBlocked,
   AppWorkspaceLayout,
   PlatformBootstrapError,
-  PlatformLayout,
 } from "../../components/Platform/PlatformShell";
 import { getAppointmentSetterRoutes } from "../../domains/appointment-setter/routes";
 import { getChatbotAgentRoutes } from "../../domains/chatbot-agents/routes";
 import { getSmsRoutes } from "../../domains/sms/routes";
 import { getUsersRoutes } from "../../domains/users/routes";
-import {
-  APPOINTMENT_SETTER_DASHBOARD_ROUTE,
-  getLandingRouteForUser,
-  isBasicUserRole,
-} from "../../platform/landingRoute";
+import { WORKSPACE_ROUTES } from "../../platform/appCatalog";
+import { useLandingRoute } from "../../platform/landingRoute";
 
 const LoginForm = lazy(() => import("../../components/Auth/LoginForm"));
 const RegisterForm = lazy(() => import("../../components/Auth/RegisterForm"));
 const ForgotPasswordForm = lazy(() => import("../../components/Auth/ForgotPasswordForm"));
 const SetupPasswordForm = lazy(() => import("../../components/Auth/SetupPasswordForm"));
 const ResetPasswordForm = lazy(() => import("../../components/Auth/ResetPasswordForm"));
-const LauncherPage = lazy(
-  () => import("../../components/Platform/LauncherPage"),
-);
 
 const RootRedirect = () => {
-  const { isAuthenticated, loading, user } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const { loading: platformLoading } = usePlatform();
+  const landingRoute = useLandingRoute();
 
   if (loading || (isAuthenticated && platformLoading)) {
     return <Loader message="Preparing workspace..." fullScreen />;
   }
 
-  return (
-    <Navigate to={isAuthenticated ? getLandingRouteForUser(user) : "/login"} replace />
-  );
+  return <Navigate to={isAuthenticated ? landingRoute : "/login"} replace />;
 };
 
 const PublicOnlyRoute = () => {
-  const { isAuthenticated, loading, user } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const { loading: platformLoading } = usePlatform();
+  const landingRoute = useLandingRoute();
 
   if (loading || (isAuthenticated && platformLoading)) {
     return <Loader message="Preparing workspace..." fullScreen />;
   }
 
   if (isAuthenticated) {
-    return <Navigate to={getLandingRouteForUser(user)} replace />;
+    return <Navigate to={landingRoute} replace />;
   }
 
   return <Outlet />;
 };
 
-const LauncherRoute = () => {
-  const { user } = useAuth();
-
-  if (isBasicUserRole(user)) {
-    return <Navigate to={APPOINTMENT_SETTER_DASHBOARD_ROUTE} replace />;
-  }
-
-  return withSuspense(LauncherPage, "Loading launcher...");
-};
-
-const AppRootRedirect = () => {
-  const { user } = useAuth();
-
-  return <Navigate to={getLandingRouteForUser(user)} replace />;
-};
+const LandingRedirect = () => <Navigate to={useLandingRoute()} replace />;
 
 const ProtectedRoute = () => {
   const { isAuthenticated, loading } = useAuth();
@@ -102,7 +81,7 @@ const ProtectedRoute = () => {
 
   return (
     <AbilityContext.Provider value={ability}>
-      <PlatformLayout />
+      <Outlet />
     </AbilityContext.Provider>
   );
 };
@@ -112,28 +91,27 @@ const AppGate = ({ appId }) => {
 
   if (!hasAppAccess(appId)) {
     return (
-      <div className="shell-card p-8">
-        <p className="text-xs uppercase tracking-[0.32em] text-slate-400">
-          App Access
-        </p>
-        <h1 className="mt-3 text-2xl font-semibold text-slate-900">
-          This app is not assigned to your account.
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600">
-          Your account does not currently have access to this workspace. Use the
-          launcher to switch to an app your account can open.
-        </p>
-        <Link
-          to="/apps"
-          className="mt-6 inline-flex rounded-full border border-slate-200 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-black no-underline transition hover:bg-slate-800"
-        >
-          Return to launcher
-        </Link>
+      <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
+        <div className="max-w-lg rounded-xl border border-line bg-white p-8">
+          <p className="text-[13px] text-ink-500">App access</p>
+          <h1 className="mt-2 font-display text-2xl font-semibold text-ink">
+            This app is not assigned to your account.
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-ink-500">
+            Ask an administrator to grant access, or go back to the workspace your account can open.
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-flex rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-ink-700"
+          >
+            Go to my workspace
+          </Link>
+        </div>
       </div>
     );
   }
 
-  return <AppWorkspaceLayout appId={appId} />;
+  return <AppWorkspaceLayout />;
 };
 
 const LegacyTenantDetailRedirect = () => {
@@ -199,14 +177,8 @@ export const createAppRouter = () =>
     {
       element: <ProtectedRoute />,
       children: [
-        {
-          path: "/apps",
-          element: <LauncherRoute />,
-        },
-        {
-          path: "/app",
-          element: <AppRootRedirect />,
-        },
+        { path: "/apps", element: <LandingRedirect /> },
+        { path: "/app", element: <LandingRedirect /> },
         {
           path: "/app/appointment-setter",
           element: <AppGate appId="appointment_setter" />,
@@ -229,13 +201,11 @@ export const createAppRouter = () =>
         },
         {
           path: "/dashboard",
-          element: <Navigate to="/app/appointment-setter/dashboard" replace />,
+          element: <Navigate to={WORKSPACE_ROUTES.frontDesk} replace />,
         },
         {
           path: "/appointments",
-          element: (
-            <Navigate to="/app/appointment-setter/appointments" replace />
-          ),
+          element: <Navigate to={WORKSPACE_ROUTES.schedule} replace />,
         },
         {
           path: "/tenants",

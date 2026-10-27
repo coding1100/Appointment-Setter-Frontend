@@ -5,7 +5,7 @@ import { authAPI, orgAPI, platformAPI } from "../../services/api";
 import Loader from "../Loader";
 import { useAuth } from "../../contexts/AuthContext";
 import { usePlatform } from "../../contexts/PlatformContext";
-import { NAVY } from "../Platform/WorkspaceShellLayout";
+import { INK } from "../../shared/ui/palette";
 import {
   EMPTY_PARTNER_FORM,
   EMPTY_ROLE_FORM,
@@ -582,7 +582,7 @@ const UsersManagement = ({ section = "platform-users" }) => {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             {meta.title}
           </h1>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-500">{meta.description}</p>

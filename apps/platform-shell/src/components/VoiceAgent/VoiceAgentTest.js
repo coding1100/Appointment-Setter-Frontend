@@ -467,11 +467,11 @@ const VoiceAgentTest = () => {
           aria-labelledby="voice-test-modal-title"
         >
           <div
-            className="absolute inset-0 bg-[#1a1a2e]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#131416]/75 backdrop-blur-sm"
             aria-hidden="true"
           />
           <div
-            className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-[#1a1a2e] shadow-xl"
+            className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-[#131416] shadow-xl"
             onMouseDown={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">

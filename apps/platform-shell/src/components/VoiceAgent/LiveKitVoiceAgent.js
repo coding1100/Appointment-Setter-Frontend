@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { voiceAgentAPI } from "../../services/api";
 import { Mic, Phone, PhoneOff, Loader2, XCircle } from "lucide-react";
-import { TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { LIME, LIME_DEEP } from "../../shared/ui/palette";
 
 // Import LiveKit components
 import "@livekit/components-styles";
@@ -235,7 +235,7 @@ const LiveKitVoiceAgent = ({
 
       {isConnecting ? (
         <>
-          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#68fadd]" />
+          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#c8f03a]" />
           <p className="mt-4 text-sm font-medium text-white">Connecting…</p>
         </>
       ) : autoStart ? (
@@ -245,7 +245,7 @@ const LiveKitVoiceAgent = ({
             type="button"
             onClick={startCall}
             className="mt-4 inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ backgroundColor: TEAL_DEEP }}
+            style={{ backgroundColor: LIME_DEEP }}
           >
             <Phone className="mr-2 h-4 w-4" />
             Retry
@@ -253,7 +253,7 @@ const LiveKitVoiceAgent = ({
         </>
       ) : (
         <>
-          <Phone className="mx-auto mb-4 h-14 w-14" style={{ color: TEAL }} />
+          <Phone className="mx-auto mb-4 h-14 w-14" style={{ color: LIME }} />
           <h3 className="mb-2 text-lg font-semibold text-white">Voice Agent Test</h3>
           <p className="mb-6 text-sm text-white/60">
             Test your voice agent with LiveKit integration
@@ -262,7 +262,7 @@ const LiveKitVoiceAgent = ({
             type="button"
             onClick={startCall}
             disabled={isConnecting}
-            className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#006b5c] to-[#68fadd] px-6 py-3 text-sm font-semibold text-[#0d1b2a] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#3d5a06] to-[#c8f03a] px-6 py-3 text-sm font-semibold text-[#0d1b2a] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Phone className="mr-2 h-4 w-4" />
             Start Voice Agent Test
@@ -301,9 +301,9 @@ const LiveKitVoiceAgent = ({
       <div className="flex w-full items-center gap-3 border-b border-white/10 pb-4">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-          style={{ backgroundColor: `${TEAL}33` }}
+          style={{ backgroundColor: `${LIME}33` }}
         >
-          <Mic className="h-5 w-5" style={{ color: TEAL }} />
+          <Mic className="h-5 w-5" style={{ color: LIME }} />
         </div>
         <div className="min-w-0 flex-1 text-left">
           <p className="text-sm font-semibold text-white">Agent active</p>
@@ -370,7 +370,7 @@ const LiveKitVoiceAgent = ({
 const VoiceSessionStatus = () => {
   const { state } = useVoiceAssistant();
   return (
-    <p className="text-sm font-medium text-[#68fadd]">{formatVoiceState(state)}</p>
+    <p className="text-sm font-medium text-[#c8f03a]">{formatVoiceState(state)}</p>
   );
 };
 
@@ -402,7 +402,7 @@ const VoiceAssistantVisualizer = ({ embedded = false }) => {
       />
       <p
         className={`mt-4 text-sm font-medium ${
-          embedded ? "text-[#68fadd]" : "text-slate-700"
+          embedded ? "text-[#c8f03a]" : "text-slate-700"
         }`}
       >
         {statusLabel}

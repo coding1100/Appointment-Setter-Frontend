@@ -4,7 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useAuth } from './AuthContext';
 import { platformAPI } from '../services/api';
 import { defineAbilityForBootstrap } from '../platform/ability';
-import { PLATFORM_APPS, getAppDefinition } from '../platform/appCatalog';
+import { PLATFORM_APPS, WORKSPACE_ROUTES, getAppDefinition } from '../platform/appCatalog';
 
 const PlatformContext = createContext(null);
 
@@ -33,8 +33,7 @@ const mergeAppCatalog = (apps = []) => {
       ...fallback,
       ...app,
       label: fallback?.label ?? app.label,
-      iconKey: app.icon_key || fallback?.iconKey || app.id,
-      defaultRoute: app.default_route || fallback?.defaultRoute || '/apps',
+      defaultRoute: app.default_route || fallback?.defaultRoute || WORKSPACE_ROUTES.frontDesk,
     };
   });
 };
@@ -159,7 +158,6 @@ export const PlatformProvider = ({ children }) => {
       accessBlocked,
       accessBlockedMessage,
       hasAppAccess: (appId) => ability.can('access', appId) || ability.can('manage', 'all'),
-      getDefaultAppRoute: () => defaultApp?.defaultRoute || '/apps',
       refetchBootstrap: bootstrapQuery.refetch,
       switchActiveOrg: (orgId) => switchOrgMutation.mutateAsync(orgId),
       switchOrgLoading: switchOrgMutation.isPending,

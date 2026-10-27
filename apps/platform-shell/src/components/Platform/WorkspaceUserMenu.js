@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronUp, LogOut } from "lucide-react";
 
 import { useAuth } from "../../contexts/AuthContext";
 import { usePlatform } from "../../contexts/PlatformContext";
@@ -14,17 +14,16 @@ const initialsFromUser = (user) => {
 
 const roleLabelFromUser = (user) => {
   const platformRoleName = String(user?.platform_role_name || "").trim();
-  if (platformRoleName) return platformRoleName.toUpperCase();
-  return String(user?.role || "")
-    .replace("_", " ")
-    .toUpperCase();
+  if (platformRoleName) return platformRoleName;
+  return String(user?.role || "").replace(/_/g, " ");
 };
 
-const WorkspaceUserMenu = ({ displayName }) => {
+const WorkspaceUserMenu = () => {
   const { user, logout } = useAuth();
   const { actor } = usePlatform();
   const navigate = useNavigate();
   const displayActor = actor || user;
+  const fullName = `${displayActor?.first_name || ""} ${displayActor?.last_name || ""}`.trim();
 
   const handleLogout = async () => {
     await logout();
@@ -36,36 +35,30 @@ const WorkspaceUserMenu = ({ displayName }) => {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-3 rounded-lg border-0 bg-transparent px-1 py-1 text-left transition hover:bg-slate-50"
+          className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition hover:bg-white/5"
         >
-          <span className="hidden text-sm text-slate-600 sm:inline">
-            Hi, <span className="font-medium text-[#1a1a2e]">{displayName}</span>
-          </span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#68fadd] text-xs font-bold text-[#1a1a2e]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime text-xs font-bold text-ink">
             {initialsFromUser(displayActor)}
-          </div>
-          <ChevronDown className="h-4 w-4 text-slate-400" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-medium text-white">{fullName}</span>
+            <span className="block truncate text-xs capitalize text-white/50">{roleLabelFromUser(displayActor)}</span>
+          </span>
+          <ChevronUp className="h-4 w-4 shrink-0 text-white/50" />
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
+          side="top"
           sideOffset={8}
-          align="end"
-          className="z-50 min-w-[220px] rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+          align="start"
+          className="z-50 min-w-[200px] rounded-lg border border-line bg-white p-1.5 shadow-lg"
         >
-          <div className="border-b border-slate-100 px-3 py-2.5">
-            <p className="text-sm font-medium text-[#1a1a2e]">
-              {displayActor?.first_name} {displayActor?.last_name}
-            </p>
-            <p className="text-[10px] tracking-[0.12em] text-[#006b5c]">
-              {roleLabelFromUser(displayActor)}
-            </p>
-          </div>
           <DropdownMenu.Item
             onSelect={handleLogout}
-            className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none hover:bg-[#eef0f4]"
+            className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-canvas"
           >
-            <LogOut className="h-4 w-4 text-rose-500" />
+            <LogOut className="h-4 w-4 text-[#b42318]" />
             Sign out
           </DropdownMenu.Item>
         </DropdownMenu.Content>

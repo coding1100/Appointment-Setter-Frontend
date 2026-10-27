@@ -9,10 +9,10 @@ import {
   Users,
 } from "lucide-react";
 
-import { NAVY, TEAL, TEAL_DEEP } from "../../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../../shared/ui/palette";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20 disabled:cursor-not-allowed disabled:bg-slate-50";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20 disabled:cursor-not-allowed disabled:bg-slate-50";
 
 const btnSecondary =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -29,20 +29,20 @@ const sectionCardClass =
 const SectionIcon = ({ icon: Icon }) => (
   <div
     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-    style={{ backgroundColor: NAVY }}
+    style={{ backgroundColor: INK }}
   >
-    <Icon className="h-5 w-5" style={{ color: TEAL }} strokeWidth={1.75} />
+    <Icon className="h-5 w-5" style={{ color: LIME }} strokeWidth={1.75} />
   </div>
 );
 
 const statusBadgeClass = (status, type = "org") => {
   const normalized = String(status || "").toLowerCase();
   if (type === "onboarding") {
-    if (normalized === "active") return "bg-[#68fadd]/20 text-[#006b5c]";
+    if (normalized === "active") return "bg-[#c8f03a]/20 text-[#3d5a06]";
     if (normalized === "suspended") return "bg-rose-50 text-rose-700";
     return "bg-amber-50 text-amber-700";
   }
-  return normalized === "suspended" ? "bg-rose-50 text-rose-700" : "bg-[#68fadd]/20 text-[#006b5c]";
+  return normalized === "suspended" ? "bg-rose-50 text-rose-700" : "bg-[#c8f03a]/20 text-[#3d5a06]";
 };
 
 const fieldLabelClass = "mb-1.5 block text-sm font-medium text-slate-800";
@@ -124,7 +124,7 @@ const PartnersSection = ({
           <div className="mb-5 flex items-start gap-3">
             <SectionIcon icon={HeartHandshake} />
             <div>
-            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: NAVY }}>
+            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: INK }}>
                 Onboard partner
               </h3>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
@@ -248,7 +248,7 @@ const PartnersSection = ({
                 onChange={(event) =>
                   setNewPartner((prev) => ({ ...prev, send_invite_email: event.target.checked }))
                 }
-                className="accent-[#006b5c]"
+                className="accent-[#3d5a06]"
                 disabled={!canManagePartners}
               />
               Send setup invite email
@@ -257,7 +257,7 @@ const PartnersSection = ({
               type="submit"
               disabled={creatingPartner || !canManagePartners}
               className={btnPrimary}
-              style={{ backgroundColor: TEAL_DEEP }}
+              style={{ backgroundColor: LIME_DEEP }}
             >
               <Mail className="h-4 w-4" strokeWidth={2} />
               {creatingPartner ? "Creating..." : "Create partner"}
@@ -271,7 +271,7 @@ const PartnersSection = ({
           <div className="flex items-start gap-3">
             <SectionIcon icon={Building2} />
             <div>
-            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: NAVY }}>
+            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: INK }}>
                 Partner organizations
               </h3>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
@@ -282,7 +282,7 @@ const PartnersSection = ({
           </div>
           <span
             className="inline-flex w-fit rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide"
-            style={{ backgroundColor: `${TEAL}22`, color: TEAL_DEEP }}
+            style={{ backgroundColor: `${LIME}22`, color: LIME_DEEP }}
           >
             {scopedPartners.length} total
           </span>
@@ -326,12 +326,12 @@ const PartnersSection = ({
                         <div className="flex items-start gap-3">
                           <div
                             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                            style={{ backgroundColor: NAVY }}
+                            style={{ backgroundColor: INK }}
                           >
-                            <Building2 className="h-4 w-4" style={{ color: TEAL }} />
+                            <Building2 className="h-4 w-4" style={{ color: LIME }} />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold" style={{ color: NAVY }}>
+                            <p className="truncate font-semibold" style={{ color: INK }}>
                               {org.name}
                             </p>
                             <p className="truncate font-mono text-[9px] uppercase tracking-wide text-slate-400">
@@ -383,7 +383,7 @@ const PartnersSection = ({
                                 [org.id]: event.target.value,
                               }))
                             }
-                            className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20"
+                            className="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20"
                             disabled={savingOrgId === org.id || !canToggleEntitlements}
                           />
                           <button
@@ -407,7 +407,7 @@ const PartnersSection = ({
                           onClick={() => onEntitlementToggle(org.id, enabled)}
                           className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide transition disabled:cursor-not-allowed disabled:opacity-50 ${
                             enabled
-                              ? "border-[#68fadd]/40 bg-[#68fadd]/15 text-[#006b5c]"
+                              ? "border-[#c8f03a]/40 bg-[#c8f03a]/15 text-[#3d5a06]"
                               : "border-amber-200 bg-amber-50 text-amber-700"
                           }`}
                         >
@@ -443,7 +443,7 @@ const PartnersSection = ({
                             }
                             style={
                               orgStatus === "suspended"
-                                ? { backgroundColor: TEAL_DEEP }
+                                ? { backgroundColor: LIME_DEEP }
                                 : undefined
                             }
                           >

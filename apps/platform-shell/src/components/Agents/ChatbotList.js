@@ -20,11 +20,11 @@ import {
 import { useAuth } from "../../contexts/AuthContext";
 import { useChatbotWorkspace } from "../../domains/chatbot-agents/hooks/useChatbotWorkspace";
 import Loader from "../Loader";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
 import ChatbotForm from "./ChatbotForm";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#68fadd]/50 focus:ring-2 focus:ring-[#68fadd]/20";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#c8f03a]/50 focus:ring-2 focus:ring-[#c8f03a]/20";
 
 const btnSecondary =
   "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 transition hover:bg-slate-50 disabled:opacity-50";
@@ -37,7 +37,7 @@ const btnDanger =
 
 const getStatusBadgeClass = (status) =>
   status === "active"
-    ? "bg-[#68fadd]/15 text-[#006b5c]"
+    ? "bg-[#c8f03a]/15 text-[#3d5a06]"
     : "bg-slate-100 text-slate-500";
 
 const ChatbotList = ({ createRequested = 0 }) => {
@@ -166,7 +166,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             Chatbot Agents
           </h1>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-500">
@@ -194,7 +194,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
             type="button"
             onClick={openCreateForm}
             className="inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Plus className="h-4 w-4" />
             Create Chatbot
@@ -208,19 +208,19 @@ const ChatbotList = ({ createRequested = 0 }) => {
             <div className="flex items-start gap-3">
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                style={{ backgroundColor: NAVY }}
+                style={{ backgroundColor: INK }}
               >
                 {runtimeSwitch.enabled ? (
-                  <ShieldCheck className="h-5 w-5" style={{ color: TEAL }} />
+                  <ShieldCheck className="h-5 w-5" style={{ color: LIME }} />
                 ) : (
-                  <ShieldAlert className="h-5 w-5" style={{ color: TEAL }} />
+                  <ShieldAlert className="h-5 w-5" style={{ color: LIME }} />
                 )}
               </div>
               <div>
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1e293b">
                   Global Runtime Kill Switch
                 </p>
-                <p className="mt-1 text-sm font-semibold" style={{ color: NAVY }}>
+                <p className="mt-1 text-sm font-semibold" style={{ color: INK }}>
                   {runtimeSwitch.enabled
                     ? "Public runtime endpoints are enabled"
                     : "Public runtime endpoints are disabled"}
@@ -241,7 +241,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                   ? "border border-rose-200 bg-rose-600 hover:opacity-100 hover:bg-rose-700"
                   : ""
               }`}
-              style={runtimeSwitch.enabled ? undefined : { backgroundColor: TEAL_DEEP }}
+              style={runtimeSwitch.enabled ? undefined : { backgroundColor: LIME_DEEP }}
             >
               {runtimeSwitch.enabled ? (
                 <ShieldAlert className="h-4 w-4" />
@@ -289,7 +289,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                 Launcher Install Payload
               </p>
-              <p className="mt-1 text-sm font-semibold" style={{ color: NAVY }}>
+              <p className="mt-1 text-sm font-semibold" style={{ color: INK }}>
                 {installInfo.chatbot_name}
               </p>
               <p className="mt-1 text-sm text-slate-600">
@@ -318,7 +318,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                   copyText(installInfo.launcher_script, "Launcher snippet copied to clipboard")
                 }
                 className={btnPrimary}
-                style={{ backgroundColor: NAVY }}
+                style={{ backgroundColor: INK }}
               >
                 <Copy className="h-4 w-4" />
                 Copy Snippet
@@ -349,7 +349,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
       {chatbots.length === 0 ? (
         <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 px-6 py-10 text-center">
           <Bot className="h-12 w-12 text-slate-300" strokeWidth={1.25} />
-          <h3 className="mt-5 text-xl font-semibold" style={{ color: NAVY }}>
+          <h3 className="mt-5 text-xl font-semibold" style={{ color: INK }}>
             No chatbot agents yet
           </h3>
           <p className="mt-2 max-w-md text-sm text-slate-500">
@@ -360,7 +360,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
             type="button"
             onClick={openCreateForm}
             className="mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Plus className="h-4 w-4" />
             Create Chatbot
@@ -396,7 +396,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                   key={chatbot.id}
                   className={`px-4 py-4 transition ${
                     isHighlighted
-                      ? "bg-[#68fadd]/[0.04] shadow-[inset_3px_0_0_0_#68fadd]"
+                      ? "bg-[#c8f03a]/[0.04] shadow-[inset_3px_0_0_0_#c8f03a]"
                       : "hover:bg-slate-50/80"
                   }`}
                   onMouseEnter={() => setHoveredId(chatbot.id)}
@@ -406,17 +406,17 @@ const ChatbotList = ({ createRequested = 0 }) => {
                     <div className="flex min-w-0 items-start gap-3">
                       <div
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: INK }}
                       >
-                        <Bot className="h-5 w-5" style={{ color: TEAL }} strokeWidth={1.75} />
+                        <Bot className="h-5 w-5" style={{ color: LIME }} strokeWidth={1.75} />
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             type="button"
                             onClick={() => openEditForm(chatbot)}
-                            className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#68fadd]/60"
-                            style={{ color: NAVY }}
+                            className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f03a]/60"
+                            style={{ color: INK }}
                           >
                             {chatbot.name}
                           </button>
@@ -546,7 +546,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               Total chatbots
             </p>
-            <p className="text-sm font-semibold" style={{ color: NAVY }}>
+            <p className="text-sm font-semibold" style={{ color: INK }}>
               {chatbots.length}
             </p>
           </div>
@@ -563,11 +563,11 @@ const ChatbotList = ({ createRequested = 0 }) => {
       )}
 
       {logsState.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#1a1a2e]/70 px-4 py-8 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#131416]/70 px-4 py-8 backdrop-blur-sm">
           <div className="mx-4 my-8 w-full max-w-4xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
             <div className="flex flex-col gap-3 border-b border-slate-200 px-6 py-5 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-semibold" style={{ color: NAVY }}>
+                <h3 className="text-lg font-semibold" style={{ color: INK }}>
                   {logsTitle}
                 </h3>
                 <p className="mt-0.5 text-sm text-slate-500">
@@ -635,7 +635,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                         </span>{" "}
                         <span
                           className={
-                            log.status === "success" ? "text-[#006b5c]" : "text-rose-700"
+                            log.status === "success" ? "text-[#3d5a06]" : "text-rose-700"
                           }
                         >
                           {log.status}
@@ -670,10 +670,10 @@ const ChatbotList = ({ createRequested = 0 }) => {
       )}
 
       {launcherConfigurator && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1a2e]/70 px-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#131416]/70 px-4 backdrop-blur-sm">
           <div className="mx-4 w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
             <div className="border-b border-slate-200 px-6 py-5">
-              <h3 className="text-lg font-semibold" style={{ color: NAVY }}>
+              <h3 className="text-lg font-semibold" style={{ color: INK }}>
                 Launcher Settings
               </h3>
               <p className="mt-0.5 text-sm text-slate-500">
@@ -716,7 +716,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                     onChange={(event) =>
                       updateLauncherConfigurator("never_expires", event.target.checked)
                     }
-                    className="rounded border-slate-300 text-[#006b5c] focus:ring-[#68fadd]/30"
+                    className="rounded border-slate-300 text-[#3d5a06] focus:ring-[#c8f03a]/30"
                   />
                   Never expires
                 </label>
@@ -758,7 +758,7 @@ const ChatbotList = ({ createRequested = 0 }) => {
                 onClick={submitLauncherConfigurator}
                 disabled={launcherActionBusy}
                 className={`${btnPrimary} flex-1 justify-center px-4 py-2.5`}
-                style={{ backgroundColor: NAVY }}
+                style={{ backgroundColor: INK }}
               >
                 {launcherActionBusy
                   ? "Please wait..."
@@ -772,13 +772,13 @@ const ChatbotList = ({ createRequested = 0 }) => {
       )}
 
       {deleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1a2e]/70 px-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#131416]/70 px-4 backdrop-blur-sm">
           <div className="mx-4 w-full max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
             <div className="px-6 py-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50">
                 <XCircle className="h-5 w-5 text-rose-600" />
               </div>
-              <h3 className="mt-4 text-lg font-semibold" style={{ color: NAVY }}>
+              <h3 className="mt-4 text-lg font-semibold" style={{ color: INK }}>
                 Delete Chatbot Agent
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
