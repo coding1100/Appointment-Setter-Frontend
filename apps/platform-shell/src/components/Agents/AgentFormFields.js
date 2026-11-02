@@ -2,6 +2,7 @@ import React from "react";
 import { Loader } from "lucide-react";
 
 import { AGENT_LANGUAGES, AGENT_SERVICE_TYPES } from "./useAgentForm";
+import OpeningHoursFields from "./OpeningHoursFields";
 import { useVoicePreview } from "../../shared/audio/useVoicePreview";
 import StyledSelect, { selectClass } from "../../shared/ui/StyledSelect";
 
@@ -74,6 +75,7 @@ const AgentFormFields = ({
   voicesLoading,
   fieldErrors,
   handleChange,
+  setField,
   handleBlur,
   compact = false,
   hideAgentName = false,
@@ -195,6 +197,15 @@ const AgentFormFields = ({
         </p>
       )}
     </div>
+
+    <OpeningHoursFields
+      timezone={formData.timezone}
+      workingHours={formData.working_hours}
+      onTimezoneChange={(value) => setField("timezone", value)}
+      onHoursChange={(value) => setField("working_hours", value)}
+      error={fieldErrors.timezone || fieldErrors.working_hours}
+      inputClassName={fieldClass}
+    />
   </div>
 );
 

@@ -21,6 +21,7 @@ import {
 
 import AgentFormFields from "../Agents/AgentFormFields";
 import { useAgentForm } from "../Agents/useAgentForm";
+import { openingHoursError } from "../Agents/OpeningHoursFields";
 import { agentAPI } from "../../services/api";
 import CallHistoryDrawer from "./CallHistoryDrawer";
 import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
@@ -223,6 +224,7 @@ const isAgentConfigurationComplete = (formData, systemPrompt) =>
   Boolean(formData.voice_id) &&
   Boolean(formData.language) &&
   isGreetingValid(formData.greeting_message) &&
+  !openingHoursError(formData.timezone, formData.working_hours) &&
   Boolean(systemPrompt.trim());
 
 const VoiceAgentConfiguration = ({

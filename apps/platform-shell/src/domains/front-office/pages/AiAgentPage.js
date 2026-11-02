@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useController, useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { agentAPI } from '../../../shared/api/client';
 import { WORKSPACE_ROUTES } from '../../../platform/appCatalog';
 import { AGENT_LANGUAGES } from '../../../components/Agents/useAgentForm';
-import { useAgents, useBusinessInfo, useVoices, useWorkspaceScope } from '../api/queries';
+import OpeningHoursFields, { openingHoursError } from '../../../components/Agents/OpeningHoursFields';
+import { useAgents, useVoices, useWorkspaceScope } from '../api/queries';
 import {
   Button,
   ButtonLink,
@@ -30,6 +31,8 @@ const toFormValues = (agent) => ({
   voice_id: agent?.voice_id || '',
   language: agent?.language || 'en-US',
   greeting_message: agent?.greeting_message || '',
+  timezone: agent?.timezone || '',
+  working_hours: agent?.working_hours || {},
 });
 
 // Keep the saved value selectable even if the catalogue no longer lists it, so saving never swaps it silently.
@@ -39,7 +42,13 @@ const withSavedOption = (options, savedValue, valueOf, savedOption) =>
 const AgentForm = ({ agent, voices }) => {
   const { tenantId } = useWorkspaceScope();
   const queryClient = useQueryClient();
-  const { register, handleSubmit, reset, formState } = useForm({ defaultValues: toFormValues(agent) });
+  const { register, handleSubmit, reset, formState, control } = useForm({ defaultValues: toFormValues(agent) });
+  const { field: timezone } = useController({ name: 'timezone', control });
+  const { field: workingHours, fieldState: hoursState } = useController({
+    name: 'working_hours',
+    control,
+    rules: { validate: (hours, values) => openingHoursError(values.timezone, hours) || true },
+  });
   const voiceOptions = withSavedOption(voices, agent.voice_id, (voice) => voice.voice_id, {
     voice_id: agent.voice_id,
     name: agent.voice_id,
@@ -86,6 +95,14 @@ const AgentForm = ({ agent, voices }) => {
           ))}
         </select>
       </Field>
+      <OpeningHoursFields
+        timezone={timezone.value}
+        workingHours={workingHours.value}
+        onTimezoneChange={timezone.onChange}
+        onHoursChange={workingHours.onChange}
+        error={hoursState.error?.message}
+        inputClassName={inputClass}
+      />
       {formState.errors.greeting_message ? (
         <p className="text-sm text-[#b42318]">The greeting needs at least 10 characters.</p>
       ) : null}
@@ -101,11 +118,10 @@ const AiAgentPage = () => {
   const terms = useTerms();
   const { data: agents = [], isLoading } = useAgents();
   const { data: voices = [], error: voicesError } = useVoices();
-  const { data: businessInfo } = useBusinessInfo();
   const [agentId, setAgentId] = useState(null);
   const agent = agents.find((item) => item.id === agentId) || agents[0] || null;
 
-  const hours = summarizeWorkingHours(businessInfo?.working_hours);
+  const hours = summarizeWorkingHours(agent?.working_hours);
 
   return (
     <Page
@@ -174,7 +190,7 @@ const AiAgentPage = () => {
               ]}
             />
           ) : (
-            <EmptyNote>No opening hours are set for this business.</EmptyNote>
+            <EmptyNote>No opening hours are set for this agent. Add them in the form.</EmptyNote>
           )}
         </Card>
 

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { agentAPI } from "../../services/api";
+import { openingHoursError } from "./OpeningHoursFields";
 
 export const AGENT_SERVICE_TYPES = [
   "Home Services",
@@ -29,6 +30,8 @@ const defaultFormData = {
   greeting_message: "",
   service_type: "Home Services",
   system_prompt: "",
+  timezone: "",
+  working_hours: {},
 };
 
 export const useAgentForm = ({
@@ -70,6 +73,8 @@ export const useAgentForm = ({
         greeting_message: agent.greeting_message || "",
         service_type: agent.service_type || "Home Services",
         system_prompt: agent.system_prompt || "",
+        timezone: agent.timezone || "",
+        working_hours: agent.working_hours || {},
       });
     } else {
       setFormData(defaultFormData);
@@ -78,13 +83,14 @@ export const useAgentForm = ({
     setFieldErrors({});
   }, [agent]);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const setField = (name, value) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
+
+  const handleChange = (e) => setField(e.target.name, e.target.value);
 
   const validateGreetingMessage = (message) => {
     if (!message || message.trim().length === 0) {
@@ -132,6 +138,13 @@ export const useAgentForm = ({
     const greetingError = validateGreetingMessage(payload.greeting_message);
     if (greetingError) {
       setFieldErrors({ greeting_message: greetingError });
+      setLoading(false);
+      return false;
+    }
+
+    const hoursError = openingHoursError(payload.timezone, payload.working_hours);
+    if (hoursError) {
+      setFieldErrors({ [payload.timezone ? "working_hours" : "timezone"]: hoursError });
       setLoading(false);
       return false;
     }
@@ -189,6 +202,7 @@ export const useAgentForm = ({
     error,
     fieldErrors,
     handleChange,
+    setField,
     handleBlur,
     handleSubmit,
     getVoiceById,
