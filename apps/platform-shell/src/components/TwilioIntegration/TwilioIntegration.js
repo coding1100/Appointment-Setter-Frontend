@@ -21,14 +21,14 @@ import {
   ChevronRight,
   Link2,
 } from "lucide-react";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
 import StyledSelect, { selectClass } from "../../shared/ui/StyledSelect";
 
 // Get API base URL for direct fetch calls (should NOT include /api/v1)
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8001";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20";
 
 const btnSecondary =
   "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -105,15 +105,15 @@ const TelephonyProgressRail = ({ steps, activeStep, onStepClick, embedded = fals
                 onClick={() => onStepClick(step.id)}
                 aria-current={isActive ? "step" : undefined}
                 className={`flex items-center gap-2 rounded-lg px-2 py-1 transition-colors sm:gap-2.5 sm:px-3 sm:py-1.5 ${
-                  isActive ? "bg-[#68fadd]/12" : "hover:bg-slate-50"
+                  isActive ? "bg-[#c8f03a]/12" : "hover:bg-slate-50"
                 }`}
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition sm:h-8 sm:w-8 ${
                     isComplete
-                      ? "border-[#68fadd] bg-[#68fadd] text-[#1a1a2e]"
+                      ? "border-[#c8f03a] bg-[#c8f03a] text-[#131416]"
                       : isActive
-                        ? "border-[#1a1a2e] bg-[#1a1a2e] text-[#68fadd]"
+                        ? "border-[#131416] bg-[#131416] text-[#c8f03a]"
                         : "border-slate-200 bg-white text-slate-400"
                   }`}
                 >
@@ -125,7 +125,7 @@ const TelephonyProgressRail = ({ steps, activeStep, onStepClick, embedded = fals
                 </span>
                 <span
                   className={`truncate text-xs font-semibold sm:text-sm ${
-                    isActive ? "text-[#1a1a2e]" : "text-slate-700"
+                    isActive ? "text-[#131416]" : "text-slate-700"
                   }`}
                 >
                   {step.label}
@@ -137,7 +137,7 @@ const TelephonyProgressRail = ({ steps, activeStep, onStepClick, embedded = fals
               <li aria-hidden className="mx-1 min-w-4 flex-1 sm:mx-2">
                 <span
                   className={`block h-px w-full ${
-                    isComplete ? "bg-[#68fadd]" : "bg-slate-200"
+                    isComplete ? "bg-[#c8f03a]" : "bg-slate-200"
                   }`}
                 />
               </li>
@@ -156,7 +156,7 @@ const StepPanelHeader = ({ stepId, integrationStatus }) => {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 sm:px-6">
       <div>
-        <h2 className="text-base font-semibold tracking-tight" style={{ color: NAVY }}>
+        <h2 className="text-base font-semibold tracking-tight" style={{ color: INK }}>
           {meta.label}
         </h2>
         <p className="mt-0.5 text-sm text-slate-500">{meta.description}</p>
@@ -191,7 +191,7 @@ const StepNavigation = ({ activeStep, onBack, onNext }) => (
       onClick={onNext}
       disabled={activeStep >= TELEPHONY_STEPS.length}
       className={btnPrimary}
-      style={{ backgroundColor: NAVY }}
+      style={{ backgroundColor: INK }}
     >
       Continue
       <ChevronRight className="h-4 w-4" />
@@ -223,7 +223,7 @@ const FlowModeTabs = ({ value, onChange, integration }) => {
           title={option.hint}
           className={`flex flex-1 items-center justify-center rounded-md px-3 text-sm font-semibold transition sm:flex-none sm:px-4 ${
             value === option.id
-              ? "bg-white text-[#1a1a2e] shadow-sm ring-1 ring-slate-200/80"
+              ? "bg-white text-[#131416] shadow-sm ring-1 ring-slate-200/80"
               : "text-slate-600 hover:text-slate-800"
           }`}
         >
@@ -740,7 +740,7 @@ const TwilioIntegration = () => {
   const capabilityBadge = (label, enabled) => (
     <span
       className={`mr-1 inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide ${
-        enabled ? "bg-[#68fadd]/25 text-[#006b5c]" : "bg-slate-100 text-slate-500"
+        enabled ? "bg-[#c8f03a]/25 text-[#3d5a06]" : "bg-slate-100 text-slate-500"
       }`}
     >
       {label}
@@ -748,16 +748,16 @@ const TwilioIntegration = () => {
   );
 
 const NumberRow = ({ n, right, showCountry = true }) => (
-  <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 transition hover:border-[#68fadd]/30 hover:shadow-sm">
+  <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 transition hover:border-[#c8f03a]/30 hover:shadow-sm">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-sm font-semibold" style={{ color: NAVY }}>
+          <p className="text-sm font-semibold" style={{ color: INK }}>
             {n.phone_number}
           </p>
           {showCountry && n.iso_country ? (
             <span
               className="rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide"
-              style={{ backgroundColor: `${TEAL}22`, color: TEAL_DEEP }}
+              style={{ backgroundColor: `${LIME}22`, color: LIME_DEEP }}
             >
               {n.iso_country}
             </span>
@@ -843,7 +843,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
     if (status === "active") {
       return {
         label: "Connected",
-        className: "bg-[#68fadd]/25 text-[#006b5c]",
+        className: "bg-[#c8f03a]/25 text-[#3d5a06]",
       };
     }
 
@@ -874,7 +874,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-xl font-semibold tracking-tight" style={{ color: INK }}>
             Telephony
           </h1>
           {activeTelephonyStep === 1 ? (
@@ -955,7 +955,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition hover:underline"
-                      style={{ color: TEAL_DEEP }}
+                      style={{ color: LIME_DEEP }}
                     >
                       <Link2 className="h-3.5 w-3.5" />
                       Open Twilio Console
@@ -1026,7 +1026,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                     onClick={saveIntegration}
                     disabled={loading || !formData.accountSid || !formData.authToken}
                     className={btnPrimary}
-                    style={{ backgroundColor: NAVY }}
+                    style={{ backgroundColor: INK }}
                   >
                     <Settings className="h-4 w-4" strokeWidth={2} />
                     {loading
@@ -1050,12 +1050,12 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                 </div>
 
                 {testResult ? (
-                  <div className="rounded-xl border border-[#68fadd]/40 bg-[#68fadd]/10 p-4">
-                    <div className="mb-2 flex items-center gap-2" style={{ color: TEAL_DEEP }}>
+                  <div className="rounded-xl border border-[#c8f03a]/40 bg-[#c8f03a]/10 p-4">
+                    <div className="mb-2 flex items-center gap-2" style={{ color: LIME_DEEP }}>
                       <CheckCircle className="h-5 w-5" />
                       <span className="font-semibold">Credentials verified</span>
                     </div>
-                    <div className="text-sm" style={{ color: TEAL_DEEP }}>
+                    <div className="text-sm" style={{ color: LIME_DEEP }}>
                       <p>
                         <strong>Account:</strong>{" "}
                         {testResult.account_info?.friendly_name || "Verified"}
@@ -1150,7 +1150,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                                   handleAssignPhone(selectedAgentId, n.phone_number)
                                 }
                                 className={`${btnPrimary} px-3 py-1.5 text-xs`}
-                                style={{ backgroundColor: NAVY }}
+                                style={{ backgroundColor: INK }}
                               >
                                 <Phone className="h-3.5 w-3.5" strokeWidth={2} />
                                 Assign
@@ -1244,7 +1244,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                               onClick={() => purchaseNumber(n.phone_number)}
                               disabled={purchaseLoading}
                               className={`${btnPrimary} px-3 py-1.5 text-xs`}
-                              style={{ backgroundColor: TEAL_DEEP }}
+                              style={{ backgroundColor: LIME_DEEP }}
                             >
                               <ShoppingCart className="h-3.5 w-3.5" strokeWidth={2} />
                               Purchase
@@ -1277,7 +1277,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                 {agents.length === 0 ? (
                   <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-14 text-center">
                     <Mic2 className="mb-4 h-12 w-12 text-slate-300" />
-                    <h3 className="text-lg font-semibold" style={{ color: NAVY }}>
+                    <h3 className="text-lg font-semibold" style={{ color: INK }}>
                       Create voice agents first
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
@@ -1286,7 +1286,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                     <Link
                       to="/app/appointment-setter/voice-agents"
                       className={`${btnPrimary} mt-5 no-underline`}
-                      style={{ backgroundColor: NAVY }}
+                      style={{ backgroundColor: INK }}
                     >
                       Open voice agents
                     </Link>
@@ -1301,21 +1301,21 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                       return (
                         <div
                           key={agent.id}
-                          className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition hover:border-[#68fadd]/25 hover:bg-white"
+                          className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition hover:border-[#c8f03a]/25 hover:bg-white"
                         >
                           <div className="flex min-w-0 flex-1 items-start gap-3">
                             <div
                               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                              style={{ backgroundColor: NAVY }}
+                              style={{ backgroundColor: INK }}
                             >
-                              <Mic2 className="h-5 w-5" style={{ color: TEAL }} />
+                              <Mic2 className="h-5 w-5" style={{ color: LIME }} />
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h4 className="text-sm font-semibold" style={{ color: NAVY }}>
+                                <h4 className="text-sm font-semibold" style={{ color: INK }}>
                                   {agent.name}
                                 </h4>
-                                <span className="inline-flex rounded-full bg-[#68fadd]/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#006b5c]">
+                                <span className="inline-flex rounded-full bg-[#c8f03a]/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#3d5a06]">
                                   Deployed
                                 </span>
                               </div>
@@ -1332,7 +1332,7 @@ const NumberRow = ({ n, right, showCountry = true }) => (
                                     >
                                       <div
                                         className="flex items-center gap-2"
-                                        style={{ color: TEAL_DEEP }}
+                                        style={{ color: LIME_DEEP }}
                                       >
                                         <CheckCircle className="h-4 w-4" />
                                         <span className="text-sm font-medium">

@@ -26,7 +26,7 @@ const RegisterForm = () => {
   const navigate = useNavigate();
 
   const inputClass =
-    'h-12 w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-11 pr-11 text-sm text-[#1a1a2e] outline-none transition placeholder:text-slate-400 focus:border-[#006b5c] focus:bg-white focus:ring-4 focus:ring-[#006b5c]/10';
+    'h-12 w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-11 pr-11 text-sm text-[#131416] outline-none transition placeholder:text-slate-400 focus:border-[#3d5a06] focus:bg-white focus:ring-4 focus:ring-[#3d5a06]/10';
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -134,19 +134,19 @@ const RegisterForm = () => {
   return (
     <div className="flex min-h-screen">
       {/* Brand panel — mirrors dashboard sidebar */}
-      <div className="relative hidden w-[42%] flex-col justify-between overflow-hidden bg-[#1a1a2e] p-12 lg:flex">
+      <div className="relative hidden w-[42%] flex-col justify-between overflow-hidden bg-[#131416] p-12 lg:flex">
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#68fadd]/10 blur-3xl"
+          className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#c8f03a]/10 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-16 bottom-24 h-56 w-56 rounded-full bg-[#006b5c]/20 blur-3xl"
+          className="pointer-events-none absolute -right-16 bottom-24 h-56 w-56 rounded-full bg-[#3d5a06]/20 blur-3xl"
         />
 
         <div className="relative">
-          <h1 className="text-2xl font-semibold tracking-wide text-[#68fadd]">AiToolsSuite</h1>
-          <div className="mt-3 h-0.5 w-10 rounded-full bg-[#68fadd]/60" />
+          <h1 className="text-2xl font-semibold tracking-wide text-[#c8f03a]">AiToolsSuite</h1>
+          <div className="mt-3 h-0.5 w-10 rounded-full bg-[#c8f03a]/60" />
         </div>
 
         <div className="relative space-y-4">
@@ -165,8 +165,8 @@ const RegisterForm = () => {
 
       {/* Form panel — mirrors dashboard main content area */}
       <div className="flex min-h-screen flex-1 flex-col bg-[#eef0f4]">
-        <div className="bg-[#1a1a2e] px-8 py-5 lg:hidden">
-          <h1 className="text-xl font-semibold tracking-wide text-[#68fadd]">AiToolsSuite</h1>
+        <div className="bg-[#131416] px-8 py-5 lg:hidden">
+          <h1 className="text-xl font-semibold tracking-wide text-[#c8f03a]">AiToolsSuite</h1>
         </div>
 
         <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-10 sm:px-8">
@@ -176,11 +176,11 @@ const RegisterForm = () => {
             transition={{ duration: 0.45 }}
             className="my-auto w-full max-w-xl"
           >
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(26,26,46,0.08)]">
-              <div className="h-1 bg-gradient-to-r from-[#006b5c] via-[#68fadd] to-[#006b5c]" />
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(19,20,22,0.08)]">
+              <div className="h-1 bg-gradient-to-r from-[#3d5a06] via-[#c8f03a] to-[#3d5a06]" />
 
               <div className="p-8 sm:p-10">
-                <h2 className="text-center text-2xl font-semibold text-[#1a1a2e]">Create account</h2>
+                <h2 className="text-center text-2xl font-semibold text-[#131416]">Create account</h2>
                 <p className="mt-2 text-center text-sm text-slate-500">Sign up to get started</p>
 
                 <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
@@ -276,7 +276,7 @@ const RegisterForm = () => {
                       />
                       <button
                         type="button"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-[#006b5c]"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-[#3d5a06]"
                         onClick={() => setShowPassword((value) => !value)}
                       >
                         {showPassword ? (
@@ -311,7 +311,7 @@ const RegisterForm = () => {
                       />
                       <button
                         type="button"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-[#006b5c]"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-[#3d5a06]"
                         onClick={() => setShowConfirmPassword((value) => !value)}
                       >
                         {showConfirmPassword ? (
@@ -329,7 +329,7 @@ const RegisterForm = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-12 w-full rounded-xl bg-[#006b5c] text-base font-medium text-white transition hover:bg-[#005548] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#68fadd] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="h-12 w-full rounded-xl bg-[#3d5a06] text-base font-medium text-white transition hover:bg-[#005548] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f03a] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {loading ? 'Creating account...' : 'Create account'}
                   </button>
@@ -339,7 +339,7 @@ const RegisterForm = () => {
                   Already have an account?{' '}
                   <Link
                     to="/login"
-                    className="font-medium text-[#006b5c] transition hover:text-[#005548]"
+                    className="font-medium text-[#3d5a06] transition hover:text-[#005548]"
                   >
                     Sign in
                   </Link>

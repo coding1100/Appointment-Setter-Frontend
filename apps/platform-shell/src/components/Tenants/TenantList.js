@@ -4,7 +4,7 @@ import { Building2, Eye, Plus, RefreshCw, Settings } from "lucide-react";
 
 import { tenantAPI } from "../../services/api";
 import Loader from "../Loader";
-import { NAVY, TEAL } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME } from "../../shared/ui/palette";
 import { getAppName } from "../../utils/appName";
 
 const iconBtnBase =
@@ -92,7 +92,7 @@ const TenantList = () => {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             Customers
           </h1>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-500">
@@ -112,7 +112,7 @@ const TenantList = () => {
           <Link
             to="/app/appointment-setter/tenants/create"
             className="inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white no-underline transition hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Plus className="h-4 w-4" />
             Create tenant
@@ -136,7 +136,7 @@ const TenantList = () => {
       {tenants.length === 0 ? (
         <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 px-6 py-10 text-center">
           <Building2 className="h-12 w-12 text-slate-300" strokeWidth={1.25} />
-          <h3 className="mt-5 text-xl font-semibold" style={{ color: NAVY }}>
+          <h3 className="mt-5 text-xl font-semibold" style={{ color: INK }}>
             No customers yet
           </h3>
           <p className="mt-2 max-w-md text-sm text-slate-500">
@@ -146,7 +146,7 @@ const TenantList = () => {
           <Link
             to="/app/appointment-setter/tenants/create"
             className="mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white no-underline transition hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Plus className="h-4 w-4" />
             Create tenant
@@ -176,7 +176,7 @@ const TenantList = () => {
                   key={tenant.id}
                   className={`relative px-4 py-2.5 transition ${
                     isHighlighted
-                      ? "bg-[#68fadd]/[0.04] shadow-[inset_3px_0_0_0_#68fadd]"
+                      ? "bg-[#c8f03a]/[0.04] shadow-[inset_3px_0_0_0_#c8f03a]"
                       : "hover:bg-slate-50/80"
                   }`}
                   onMouseEnter={() => setHoveredId(tenant.id)}
@@ -186,15 +186,15 @@ const TenantList = () => {
                     <div className="flex w-full min-w-0 items-center justify-start gap-3 text-left md:justify-self-start">
                       <div
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: INK }}
                       >
-                        <Building2 className="h-5 w-5" style={{ color: TEAL }} strokeWidth={1.75} />
+                        <Building2 className="h-5 w-5" style={{ color: LIME }} strokeWidth={1.75} />
                       </div>
                       <div className="min-w-0">
                         <Link
                           to={`/app/appointment-setter/tenants/${tenant.id}`}
-                          className="truncate font-semibold no-underline transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#68fadd]/60"
-                          style={{ color: NAVY }}
+                          className="truncate font-semibold no-underline transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f03a]/60"
+                          style={{ color: INK }}
                         >
                           {tenant.name}
                         </Link>
@@ -229,7 +229,7 @@ const TenantList = () => {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               Total customers
             </p>
-            <p className="text-sm font-semibold" style={{ color: NAVY }}>
+            <p className="text-sm font-semibold" style={{ color: INK }}>
               {tenants.length}
             </p>
           </div>

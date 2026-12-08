@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Clock, Loader2, RefreshCw, X } from "lucide-react";
 
 import { voiceAgentAPI } from "../../services/api";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../shared/ui/palette";
 
 const statusStyles = {
   active: "bg-emerald-50 text-emerald-700",
@@ -108,7 +108,7 @@ const CallHistoryDrawer = ({ open, onClose, tenantId, agentId, agentName }) => {
     <div className="fixed inset-0 z-50 flex justify-end" role="presentation">
       <button
         type="button"
-        className={`absolute inset-0 bg-[#1a1a2e]/50 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+        className={`absolute inset-0 bg-[#131416]/50 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
           visible ? "opacity-100" : "opacity-0"
         }`}
         aria-label="Close call history"
@@ -127,7 +127,7 @@ const CallHistoryDrawer = ({ open, onClose, tenantId, agentId, agentName }) => {
           <div className="flex items-start gap-3">
             <div
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-              style={{ backgroundColor: NAVY }}
+              style={{ backgroundColor: INK }}
             >
               <Clock className="h-5 w-5 text-white" strokeWidth={1.75} />
             </div>
@@ -135,7 +135,7 @@ const CallHistoryDrawer = ({ open, onClose, tenantId, agentId, agentName }) => {
               <h2
                 id="call-history-drawer-title"
                 className="text-lg font-semibold"
-                style={{ color: NAVY }}
+                style={{ color: INK }}
               >
                 Call History
               </h2>
@@ -172,7 +172,7 @@ const CallHistoryDrawer = ({ open, onClose, tenantId, agentId, agentName }) => {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {loading && sessions.length === 0 ? (
             <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin" style={{ color: TEAL_DEEP }} />
+              <Loader2 className="h-4 w-4 animate-spin" style={{ color: LIME_DEEP }} />
               Loading call history...
             </div>
           ) : null}
@@ -241,7 +241,7 @@ const CallHistoryDrawer = ({ open, onClose, tenantId, agentId, agentName }) => {
 
         <div
           className="border-t border-slate-200 px-5 py-3"
-          style={{ backgroundColor: `${TEAL}14` }}
+          style={{ backgroundColor: `${LIME}14` }}
         >
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
             {sessions.length} session{sessions.length === 1 ? "" : "s"}

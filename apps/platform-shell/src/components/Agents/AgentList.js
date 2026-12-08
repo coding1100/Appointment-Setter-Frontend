@@ -19,7 +19,7 @@ import {
 import { agentAPI } from "../../services/api";
 import AgentForm from "./AgentForm";
 import Loader from "../Loader";
-import { NAVY, TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { INK, LIME } from "../../shared/ui/palette";
 
 const PAGE_SIZE = 8;
 
@@ -40,7 +40,7 @@ const getAgentDisplayStatus = (status) => {
 
 const getStatusBadgeClass = (displayStatus) => {
   if (displayStatus === "DEPLOYED") {
-    return "bg-[#68fadd]/25 text-[#006b5c]";
+    return "bg-[#c8f03a]/25 text-[#3d5a06]";
   }
   if (displayStatus === "TRAINING") {
     return "bg-slate-100 text-slate-600";
@@ -182,7 +182,7 @@ const AgenticAgentList = ({
     return (
       <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 px-6 py-10 text-center">
         <Mic2 className="h-12 w-12 text-slate-300" />
-        <h3 className="mt-5 text-xl font-semibold" style={{ color: NAVY }}>
+        <h3 className="mt-5 text-xl font-semibold" style={{ color: INK }}>
           No agents yet
         </h3>
         <p className="mt-2 max-w-md text-sm text-slate-500">
@@ -192,7 +192,7 @@ const AgenticAgentList = ({
           type="button"
           onClick={onCreate}
           className="mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition hover:opacity-90"
-          style={{ backgroundColor: NAVY }}
+          style={{ backgroundColor: INK }}
         >
           <Plus className="h-4 w-4" />
           Create new agent
@@ -205,7 +205,7 @@ const AgenticAgentList = ({
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             Agents
           </h1>
           <p className="mt-0.5 text-sm text-slate-500">
@@ -222,7 +222,7 @@ const AgenticAgentList = ({
                 <select
                   value={selectedTenant}
                   onChange={(e) => onTenantChange(e.target.value)}
-                  className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-9 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20"
+                  className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-9 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20"
                 >
                   {tenants.map((tenant) => (
                     <option key={tenant.id} value={tenant.id}>
@@ -238,7 +238,7 @@ const AgenticAgentList = ({
             type="button"
             onClick={onCreate}
             className="inline-flex shrink-0 items-center gap-2 self-end rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition hover:opacity-90 sm:self-auto"
-            style={{ backgroundColor: NAVY }}
+            style={{ backgroundColor: INK }}
           >
             <Plus className="h-4 w-4" />
             Create new agent
@@ -301,16 +301,16 @@ const AgenticAgentList = ({
                 <div className="flex items-start gap-3">
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                    style={{ backgroundColor: NAVY }}
+                    style={{ backgroundColor: INK }}
                   >
-                    <Mic2 className="h-5 w-5" style={{ color: TEAL }} />
+                    <Mic2 className="h-5 w-5" style={{ color: LIME }} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <button
                       type="button"
                       onClick={() => onEdit(agent)}
-                      className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#68fadd]/60"
-                      style={{ color: NAVY }}
+                      className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f03a]/60"
+                      style={{ color: INK }}
                     >
                       {agent.name}
                     </button>
@@ -391,7 +391,7 @@ const AgenticAgentList = ({
                   key={agent.id}
                   className={`relative px-4 py-2.5 transition ${
                     isHighlighted
-                      ? "bg-[#68fadd]/[0.04] shadow-[inset_3px_0_0_0_#68fadd]"
+                      ? "bg-[#c8f03a]/[0.04] shadow-[inset_3px_0_0_0_#c8f03a]"
                       : "hover:bg-slate-50/80"
                   }`}
                   onMouseEnter={() => setHoveredId(agent.id)}
@@ -401,17 +401,17 @@ const AgenticAgentList = ({
                     <div className="flex w-full min-w-0 items-center justify-start gap-3 text-left md:justify-self-start">
                       <div
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: INK }}
                       >
-                        <Mic2 className="h-5 w-5" style={{ color: TEAL }} />
+                        <Mic2 className="h-5 w-5" style={{ color: LIME }} />
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center justify-start gap-2">
                           <button
                             type="button"
                             onClick={() => onEdit(agent)}
-                            className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#68fadd]/60"
-                            style={{ color: NAVY }}
+                            className="truncate text-left font-semibold transition hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f03a]/60"
+                            style={{ color: INK }}
                           >
                             {agent.name}
                           </button>

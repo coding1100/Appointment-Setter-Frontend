@@ -4,11 +4,11 @@ import { smsAPI } from '@mindrind/api-client';
 import { PageHeader, SectionPanel, InlineAlert, EmptyState } from '@mindrind/shared-ui';
 import { MessageSquare } from 'lucide-react';
 
-import { useSmsTenant } from '../useSmsTenant';
+import { useActiveTenant } from '../../../shared/tenant/ActiveTenantContext';
 import { SMS_INPUT, SMS_BTN_PRIMARY, SMS_BTN_SECONDARY } from '../theme';
 
 const SmsSettingsPage = () => {
-  const { tenantId } = useSmsTenant();
+  const { tenantId } = useActiveTenant();
   const queryClient = useQueryClient();
   const [accountSid, setAccountSid] = useState('');
   const [authToken, setAuthToken] = useState('');

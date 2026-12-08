@@ -15,8 +15,8 @@ const Loader = ({ message = 'Loading...', fullScreen = false, size = 'default' }
   return (
     <div className={containerClasses}>
       <div className="text-center">
-        <LoaderIcon className={`${sizeClasses[size]} mx-auto mb-4 animate-spin text-[#2f66ea]`} />
-        <p className="text-sm font-medium text-white/68">{message}</p>
+        <LoaderIcon className={`${sizeClasses[size]} mx-auto mb-4 animate-spin text-ink-500`} />
+        <p className="text-sm font-medium text-ink-500">{message}</p>
       </div>
     </div>
   );

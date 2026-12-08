@@ -19,6 +19,20 @@ module.exports = {
           800: '#1e40af',
           900: '#1e3a8a',
         },
+        ink: {
+          DEFAULT: '#131416',
+          800: '#1f2023',
+          700: '#2a2c30',
+          500: '#5b5d63',
+        },
+        lime: {
+          DEFAULT: '#c8f03a',
+          soft: '#f3f8e3',
+          bar: '#a3c41f',
+          deep: '#3d5a06',
+        },
+        canvas: '#f4f3ee',
+        line: '#e6e4dd',
         secondary: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -33,8 +47,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'monospace'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       spacing: {
         '18': '4.5rem',

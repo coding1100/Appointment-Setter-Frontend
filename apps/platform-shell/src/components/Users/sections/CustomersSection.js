@@ -2,10 +2,10 @@ import React, { useMemo } from "react";
 import { Building2, ShieldAlert, ShieldCheck, UserPlus, Users } from "lucide-react";
 
 import StyledSelect from "../../../shared/ui/StyledSelect";
-import { NAVY, TEAL, TEAL_DEEP } from "../../Platform/WorkspaceShellLayout";
+import { INK, LIME, LIME_DEEP } from "../../../shared/ui/palette";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20 disabled:cursor-not-allowed disabled:bg-slate-50";
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20 disabled:cursor-not-allowed disabled:bg-slate-50";
 
 const btnSecondary =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -22,15 +22,15 @@ const sectionCardClass =
 const SectionIcon = ({ icon: Icon }) => (
   <div
     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-    style={{ backgroundColor: NAVY }}
+    style={{ backgroundColor: INK }}
   >
-    <Icon className="h-5 w-5" style={{ color: TEAL }} strokeWidth={1.75} />
+    <Icon className="h-5 w-5" style={{ color: LIME }} strokeWidth={1.75} />
   </div>
 );
 
 const statusBadgeClass = (status) => {
   const normalized = String(status || "").toLowerCase();
-  return normalized === "suspended" ? "bg-rose-50 text-rose-700" : "bg-[#68fadd]/20 text-[#006b5c]";
+  return normalized === "suspended" ? "bg-rose-50 text-rose-700" : "bg-[#c8f03a]/20 text-[#3d5a06]";
 };
 
 const CustomersSection = ({
@@ -64,7 +64,7 @@ const CustomersSection = ({
           <div className="mb-5 flex items-start gap-3">
             <SectionIcon icon={UserPlus} />
             <div>
-              <h3 className="text-base font-semibold tracking-tight" style={{ color: NAVY }}>
+              <h3 className="text-base font-semibold tracking-tight" style={{ color: INK }}>
                 Create customer
               </h3>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
@@ -106,7 +106,7 @@ const CustomersSection = ({
               type="submit"
               disabled={!selectedPartnerOrgId || savingOrgId === selectedPartnerOrgId}
               className={btnPrimary}
-              style={{ backgroundColor: TEAL_DEEP }}
+              style={{ backgroundColor: LIME_DEEP }}
             >
               Create customer
             </button>
@@ -119,7 +119,7 @@ const CustomersSection = ({
           <div className="flex items-start gap-3">
             <SectionIcon icon={Users} />
             <div>
-            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: NAVY }}>
+            <h3 className="mt-0.5 text-lg font-semibold tracking-tight" style={{ color: INK }}>
                 Customer organizations
               </h3>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
@@ -130,7 +130,7 @@ const CustomersSection = ({
           </div>
           <span
             className="inline-flex w-fit rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide"
-            style={{ backgroundColor: `${TEAL}22`, color: TEAL_DEEP }}
+            style={{ backgroundColor: `${LIME}22`, color: LIME_DEEP }}
           >
             {visibleCustomers.length} total
           </span>
@@ -164,12 +164,12 @@ const CustomersSection = ({
                         <div className="flex items-start gap-3">
                           <div
                             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100"
-                            style={{ backgroundColor: NAVY }}
+                            style={{ backgroundColor: INK }}
                           >
-                            <Users className="h-4 w-4" style={{ color: TEAL }} />
+                            <Users className="h-4 w-4" style={{ color: LIME }} />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold" style={{ color: NAVY }}>
+                            <p className="truncate font-semibold" style={{ color: INK }}>
                               {org.name}
                             </p>
                             <p className="truncate font-mono text-[9px] uppercase tracking-wide text-slate-400">
@@ -218,7 +218,7 @@ const CustomersSection = ({
                           }
                           style={
                             orgStatus === "suspended"
-                              ? { backgroundColor: TEAL_DEEP }
+                              ? { backgroundColor: LIME_DEEP }
                               : undefined
                           }
                         >

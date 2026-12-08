@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Building2, Loader2, Mail } from "lucide-react";
 
 import { tenantAPI } from "../../services/api";
+import { TENANTS_LIST_KEY } from "../../shared/tenant/ActiveTenantContext";
 import Loader from "../Loader";
-import { NAVY } from "../Platform/WorkspaceShellLayout";
+import { INK } from "../../shared/ui/palette";
 import { getAppName } from "../../utils/appName";
 
 const fieldClass =
-  "w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 focus:border-[#68fadd]/50 focus:outline-none focus:ring-2 focus:ring-[#68fadd]/20";
+  "w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 focus:border-[#c8f03a]/50 focus:outline-none focus:ring-2 focus:ring-[#c8f03a]/20";
 
 const fieldErrorClass =
   "border-rose-300 focus:border-rose-400 focus:ring-rose-200/50";
@@ -16,6 +18,7 @@ const fieldErrorClass =
 const TenantEditForm = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -88,6 +91,7 @@ const TenantEditForm = () => {
 
     try {
       await tenantAPI.updateTenant(id, formData);
+      queryClient.invalidateQueries({ queryKey: TENANTS_LIST_KEY });
       navigate(`/app/appointment-setter/tenants/${id}`);
     } catch (submitError) {
       const errorDetail = submitError.response?.data?.detail;
@@ -172,7 +176,7 @@ const TenantEditForm = () => {
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
             Tenant setup
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight" style={{ color: NAVY }}>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight" style={{ color: INK }}>
             Edit tenant
           </h1>
           <p className="mt-0.5 max-w-2xl text-sm text-slate-500">
@@ -261,7 +265,7 @@ const TenantEditForm = () => {
               type="submit"
               disabled={loading}
               className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ backgroundColor: NAVY }}
+              style={{ backgroundColor: INK }}
             >
               {loading ? (
                 <>

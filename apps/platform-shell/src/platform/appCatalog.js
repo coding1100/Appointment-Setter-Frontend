@@ -1,142 +1,154 @@
-import {
-  Building2,
-  Bot,
-  CalendarRange,
-  CircleEllipsis,
-  FlaskConical,
-  Inbox,
-  LayoutDashboard,
-  MessageSquare,
-  Mic2,
-  RadioTower,
-  Send,
-  Settings2,
-  ShieldOff,
-  Users,
-} from 'lucide-react';
 export const PLATFORM_APPS = [
   {
     id: 'appointment_setter',
-    slug: 'appointment-setter',
-    label: 'Dashboard',
-    iconKey: 'appointment_setter',
+    label: 'Front office',
     defaultRoute: '/app/appointment-setter/dashboard',
-    accent: 'from-amber-400/30 via-amber-300/10 to-transparent',
   },
   {
     id: 'chatbot_agents',
-    slug: 'chatbot-agents',
     label: 'Chatbot Agents',
-    iconKey: 'chatbot_agents',
     defaultRoute: '/app/chatbot-agents',
-    accent: 'from-sky-400/30 via-sky-300/10 to-transparent',
   },
   {
     id: 'sms',
-    slug: 'sms',
     label: 'SMS Outreach',
-    iconKey: 'sms',
-    defaultRoute: '/app/sms/dashboard',
-    accent: 'from-green-400/30 via-green-300/10 to-transparent',
+    defaultRoute: '/app/sms/settings',
   },
   {
     id: 'users',
-    slug: 'users',
     label: 'Users',
-    iconKey: 'users',
     defaultRoute: '/app/users',
-    accent: 'from-emerald-400/30 via-emerald-300/10 to-transparent',
   },
 ];
 
-export const APP_ICON_MAP = {
-  appointment_setter: CalendarRange,
-  dashboard: LayoutDashboard,
-  agent: Mic2,
-  chatbot_agents: Bot,
-  sms: MessageSquare,
-  users: Users,
+const BASE = '/app/appointment-setter';
+
+export const WORKSPACE_ROUTES = {
+  frontDesk: `${BASE}/dashboard`,
+  conversations: `${BASE}/conversations`,
+  schedule: `${BASE}/schedule`,
+  reminders: `${BASE}/reminders`,
+  teamQueue: `${BASE}/team-queue`,
+  reports: `${BASE}/reports`,
+  // Leads and campaigns are SMS features, so they sit behind the SMS app's access gate.
+  leads: '/app/sms/leads',
+  campaigns: '/app/sms/campaigns',
+  aiAgent: `${BASE}/ai-agent`,
+  settings: `${BASE}/settings`,
+  voiceAgents: `${BASE}/voice-agents`,
+  voiceTesting: `${BASE}/voice-testing`,
+  telephony: `${BASE}/twilio`,
+  tenants: `${BASE}/tenants`,
+  chatbots: '/app/chatbot-agents',
+  liveChats: '/app/chatbot-agents/live',
+  smsSettings: '/app/sms/settings',
+  smsTest: '/app/sms/test',
+  users: '/app/users',
 };
 
-const APPOINTMENT_SETTER_SIDEBAR_GROUPS = [
+/**
+ * Sidebar structure. Folded-in pages that predate the redesign (voice agents,
+ * telephony, chatbots, SMS setup) light up the screen that links to them via
+ * `activeFor`. Items need `appId` access (Front office by default); `onlyWithout`
+ * items stand in for Settings for accounts that cannot open Front office.
+ */
+export const WORKSPACE_NAV = [
   {
-    label: 'Dashboard',
-    iconKey: 'dashboard',
+    key: 'main',
     items: [
-      { to: '/app/appointment-setter/dashboard', label: 'Overview', icon: LayoutDashboard },
-      { to: '/app/appointment-setter/tenants', label: 'Customers', icon: Users },
+      { key: 'frontDesk', label: 'Front desk', to: WORKSPACE_ROUTES.frontDesk },
+      { key: 'conversations', label: 'Calls & chats', to: WORKSPACE_ROUTES.conversations },
+      { key: 'schedule', label: 'Schedule', to: WORKSPACE_ROUTES.schedule },
+      { key: 'reminders', label: 'Reminders & waitlist', to: WORKSPACE_ROUTES.reminders },
+      {
+        key: 'teamQueue',
+        label: 'Team queue',
+        to: WORKSPACE_ROUTES.teamQueue,
+        activeFor: [WORKSPACE_ROUTES.liveChats],
+      },
+      { key: 'reports', label: 'Reports', to: WORKSPACE_ROUTES.reports },
     ],
   },
   {
-    label: 'Agent',
-    iconKey: 'agent',
+    key: 'grow',
+    label: 'Grow',
+    items: [
+      { key: 'leads', label: 'Leads', to: WORKSPACE_ROUTES.leads, appId: 'sms' },
+      { key: 'campaigns', label: 'Campaigns', to: WORKSPACE_ROUTES.campaigns, appId: 'sms' },
+    ],
+  },
+  {
+    key: 'setup',
+    label: 'Setup',
     items: [
       {
-        to: '/app/appointment-setter/voice-agents',
-        label: 'Voice Agents',
-        icon: Mic2,
-        activeFor: ['/app/appointment-setter/voice-testing'],
+        key: 'aiAgent',
+        label: 'AI agent',
+        to: WORKSPACE_ROUTES.aiAgent,
+        activeFor: [WORKSPACE_ROUTES.voiceAgents, WORKSPACE_ROUTES.voiceTesting],
       },
-      { to: '/app/appointment-setter/twilio', label: 'Telephony', icon: Settings2 },
+      {
+        key: 'settings',
+        label: 'Settings & integrations',
+        to: WORKSPACE_ROUTES.settings,
+        activeFor: [
+          WORKSPACE_ROUTES.telephony,
+          WORKSPACE_ROUTES.chatbots,
+          WORKSPACE_ROUTES.smsSettings,
+          WORKSPACE_ROUTES.smsTest,
+        ],
+      },
+      {
+        key: 'webChat',
+        label: 'Web chat',
+        to: WORKSPACE_ROUTES.chatbots,
+        appId: 'chatbot_agents',
+        onlyWithout: 'appointment_setter',
+      },
+      {
+        key: 'textLine',
+        label: 'Text line',
+        to: WORKSPACE_ROUTES.smsSettings,
+        activeFor: [WORKSPACE_ROUTES.smsTest],
+        appId: 'sms',
+        onlyWithout: 'appointment_setter',
+      },
     ],
   },
-];
-
-const APPOINTMENT_SETTER_HIDDEN_NAV = [
   {
-    to: '/app/appointment-setter/voice-testing',
-    label: 'Agent Configuration',
-    groupLabel: 'Agent',
-    icon: RadioTower,
-  },
-];
-
-const SMS_SIDEBAR_GROUPS = [
-  {
-    label: 'Messaging',
-    iconKey: 'sms',
+    key: 'admin',
+    label: 'Admin',
     items: [
-      { to: '/app/sms/dashboard', label: 'Overview', icon: LayoutDashboard },
-      { to: '/app/sms/campaigns', label: 'Campaigns', icon: Send },
-      { to: '/app/sms/leads', label: 'Leads', icon: Users },
-      { to: '/app/sms/inbox', label: 'Inbox', icon: Inbox },
+      { key: 'tenants', label: 'Tenants', to: WORKSPACE_ROUTES.tenants, adminOnly: true },
+      { key: 'users', label: 'Users & partners', to: WORKSPACE_ROUTES.users, appId: 'users' },
     ],
   },
   {
-    label: 'Configuration',
-    iconKey: 'agent',
+    key: 'next',
+    label: 'Coming next',
     items: [
-      { to: '/app/sms/test', label: 'Test', icon: FlaskConical },
-      { to: '/app/sms/suppressions', label: 'Suppressions', icon: ShieldOff },
-      { to: '/app/sms/settings', label: 'Settings', icon: Settings2 },
+      { key: 'scribe', label: 'AI scribe', soon: true },
+      { key: 'intake', label: 'Intake & eligibility', soon: true },
+      { key: 'claims', label: 'Claims follow-up', soon: true },
     ],
   },
 ];
 
-export const APP_SIDEBAR_GROUPS = {
-  appointment_setter: APPOINTMENT_SETTER_SIDEBAR_GROUPS,
-  sms: SMS_SIDEBAR_GROUPS,
-};
+const pathMatches = (pathname, path) => pathname === path || pathname.startsWith(`${path}/`);
 
-export const APP_HIDDEN_NAV = {
-  appointment_setter: APPOINTMENT_SETTER_HIDDEN_NAV,
-};
-
-export const APP_WORKSPACE_NAV = {
-  appointment_setter: [
-    ...APPOINTMENT_SETTER_SIDEBAR_GROUPS.flatMap((group) => group.items),
-    ...APPOINTMENT_SETTER_HIDDEN_NAV,
-  ],
-  chatbot_agents: [
-    { to: '/app/chatbot-agents', label: 'Workspace', icon: Bot },
-    { to: '/app/chatbot-agents/live', label: 'Live Chats', icon: CircleEllipsis },
-  ],
-  sms: SMS_SIDEBAR_GROUPS.flatMap((group) => group.items),
-  users: [
-    { to: '/app/users/platform-users', label: 'Platform Users', icon: Users },
-    { to: '/app/users/partners', label: 'Partners', icon: Building2 },
-    { to: '/app/users/customers', label: 'Customers', icon: CircleEllipsis },
-  ],
+/** Key of the visible nav item whose route (or `activeFor` route) is the most specific match. */
+export const findActiveNavKey = (pathname, isVisible = () => true) => {
+  let best = { key: null, length: -1 };
+  WORKSPACE_NAV.forEach((section) =>
+    section.items.filter(isVisible).forEach((item) => {
+      [item.to, ...(item.activeFor || [])].filter(Boolean).forEach((path) => {
+        if (pathMatches(pathname, path) && path.length > best.length) {
+          best = { key: item.key, length: path.length };
+        }
+      });
+    }),
+  );
+  return best.key;
 };
 
 export const getAppDefinition = (appId) => PLATFORM_APPS.find((app) => app.id === appId) || null;

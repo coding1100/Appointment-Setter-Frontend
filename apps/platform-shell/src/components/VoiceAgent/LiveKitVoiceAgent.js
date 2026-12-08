@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { voiceAgentAPI } from "../../services/api";
-import { Mic, Phone, PhoneOff, Loader2, XCircle } from "lucide-react";
-import { TEAL, TEAL_DEEP } from "../Platform/WorkspaceShellLayout";
+import { Mic, MicOff, Phone, PhoneOff, Loader2, XCircle } from "lucide-react";
+import { LIME, LIME_DEEP } from "../../shared/ui/palette";
 
 // Import LiveKit components
 import "@livekit/components-styles";
@@ -10,9 +10,10 @@ import {
   useVoiceAssistant,
   BarVisualizer,
   RoomAudioRenderer,
-  VoiceAssistantControlBar,
+  useLocalParticipant,
+  useTrackToggle,
 } from "@livekit/components-react";
-import { Room, RoomEvent } from "livekit-client";
+import { Room, RoomEvent, Track } from "livekit-client";
 
 const formatVoiceState = (state) => {
   if (!state) return "Listening";
@@ -158,6 +159,11 @@ const LiveKitVoiceAgent = ({
         setRoom(newRoom);
         roomRef.current = newRoom;
         console.log("Successfully connected to room");
+        // Publish the mic straight away; otherwise the agent hears nothing until the caller unmutes.
+        // If the browser blocks it, the call stays up muted and the Unmute button asks again.
+        await newRoom.localParticipant.setMicrophoneEnabled(true).catch((micError) => {
+          console.warn("Microphone not enabled:", micError);
+        });
       } catch (connectError) {
         console.error("LiveKit connection error:", connectError);
         throw new Error(
@@ -235,7 +241,7 @@ const LiveKitVoiceAgent = ({
 
       {isConnecting ? (
         <>
-          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#68fadd]" />
+          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#c8f03a]" />
           <p className="mt-4 text-sm font-medium text-white">Connecting…</p>
         </>
       ) : autoStart ? (
@@ -245,7 +251,7 @@ const LiveKitVoiceAgent = ({
             type="button"
             onClick={startCall}
             className="mt-4 inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ backgroundColor: TEAL_DEEP }}
+            style={{ backgroundColor: LIME_DEEP }}
           >
             <Phone className="mr-2 h-4 w-4" />
             Retry
@@ -253,7 +259,7 @@ const LiveKitVoiceAgent = ({
         </>
       ) : (
         <>
-          <Phone className="mx-auto mb-4 h-14 w-14" style={{ color: TEAL }} />
+          <Phone className="mx-auto mb-4 h-14 w-14" style={{ color: LIME }} />
           <h3 className="mb-2 text-lg font-semibold text-white">Voice Agent Test</h3>
           <p className="mb-6 text-sm text-white/60">
             Test your voice agent with LiveKit integration
@@ -262,7 +268,7 @@ const LiveKitVoiceAgent = ({
             type="button"
             onClick={startCall}
             disabled={isConnecting}
-            className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#006b5c] to-[#68fadd] px-6 py-3 text-sm font-semibold text-[#0d1b2a] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center rounded-xl bg-gradient-to-r from-[#3d5a06] to-[#c8f03a] px-6 py-3 text-sm font-semibold text-[#0d1b2a] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Phone className="mr-2 h-4 w-4" />
             Start Voice Agent Test
@@ -301,9 +307,9 @@ const LiveKitVoiceAgent = ({
       <div className="flex w-full items-center gap-3 border-b border-white/10 pb-4">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-          style={{ backgroundColor: `${TEAL}33` }}
+          style={{ backgroundColor: `${LIME}33` }}
         >
-          <Mic className="h-5 w-5" style={{ color: TEAL }} />
+          <Mic className="h-5 w-5" style={{ color: LIME }} />
         </div>
         <div className="min-w-0 flex-1 text-left">
           <p className="text-sm font-semibold text-white">Agent active</p>
@@ -317,8 +323,8 @@ const LiveKitVoiceAgent = ({
         <VoiceSessionStatus />
       </div>
 
-      <div className="voice-test-controls flex w-full items-center justify-center">
-        <VoiceAssistantControlBar />
+      <div className="voice-test-controls w-full">
+        <MicToggle />
       </div>
 
       <button
@@ -342,8 +348,8 @@ const LiveKitVoiceAgent = ({
       <div className="mb-6">
         <VoiceAssistantVisualizer />
       </div>
-      <div className="mb-6">
-        <VoiceAssistantControlBar />
+      <div className="voice-test-controls mb-6 w-full">
+        <MicToggle />
       </div>
       <button
         type="button"
@@ -366,11 +372,56 @@ const LiveKitVoiceAgent = ({
   );
 };
 
+// Mute / unmute with the caller's own mic level, so it is obvious whether the agent can hear them.
+const MicToggle = () => {
+  const { localParticipant, microphoneTrack } = useLocalParticipant();
+  const [deviceError, setDeviceError] = useState("");
+  const { enabled, pending, toggle } = useTrackToggle({
+    source: Track.Source.Microphone,
+    onDeviceError: () => setDeviceError("Microphone is blocked. Allow access in your browser, then unmute."),
+  });
+  const Icon = enabled ? Mic : MicOff;
+
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <div className="flex w-full items-center gap-4">
+        <button
+          type="button"
+          onClick={() => {
+            setDeviceError("");
+            toggle();
+          }}
+          disabled={pending}
+          aria-pressed={!enabled}
+          className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 ${
+            enabled
+              ? "border-white/20 bg-white/10 text-white hover:bg-white/15"
+              : "border-[#c8f03a] bg-[#c8f03a] text-[#131416] hover:brightness-95"
+          }`}
+        >
+          <Icon className="h-4 w-4" />
+          {enabled ? "Mute" : "Unmute"}
+        </button>
+        {enabled && microphoneTrack ? (
+          <BarVisualizer
+            barCount={7}
+            trackRef={{ participant: localParticipant, publication: microphoneTrack, source: Track.Source.Microphone }}
+            className="h-8 flex-1"
+          />
+        ) : (
+          <span className="text-sm text-white/60">{enabled ? "Starting microphone…" : "You are muted"}</span>
+        )}
+      </div>
+      {deviceError ? <p className="text-sm text-rose-200">{deviceError}</p> : null}
+    </div>
+  );
+};
+
 // Voice session status (Listening / Speaking / …)
 const VoiceSessionStatus = () => {
   const { state } = useVoiceAssistant();
   return (
-    <p className="text-sm font-medium text-[#68fadd]">{formatVoiceState(state)}</p>
+    <p className="text-sm font-medium text-[#c8f03a]">{formatVoiceState(state)}</p>
   );
 };
 
@@ -402,7 +453,7 @@ const VoiceAssistantVisualizer = ({ embedded = false }) => {
       />
       <p
         className={`mt-4 text-sm font-medium ${
-          embedded ? "text-[#68fadd]" : "text-slate-700"
+          embedded ? "text-[#c8f03a]" : "text-slate-700"
         }`}
       >
         {statusLabel}
